@@ -301,13 +301,16 @@ export function createStage(host, opts = {}) {
   let touched = false;
   const base = { yaw: 0, pitch: 0.18 };
 
-  // o.shift(w, h) -> { x, y }: move the crown off centre (fractions of the view, +x right, +y up)
+  // o.shift(w, h) -> { x, y, band? }: move the crown off centre (fractions of the view, +x right, +y up).
+  // band (optional): the share of the view height the crown may fill, centred on y. When the width
+  // is what limits the crown, it sits on the band's foot instead of floating in its middle.
   function shift() {
     return o.shift ? o.shift(size.x, size.y) : { x: 0, y: 0 };
   }
+  let eff = { x: 0, y: 0 };
   function applyShift() {
-    const sh = shift();
-    if (sh.x || sh.y) camera.setViewOffset(size.x, size.y, -sh.x * size.x, sh.y * size.y, size.x, size.y);
+    if (!crown) eff = shift();
+    if (eff.x || eff.y) camera.setViewOffset(size.x, size.y, -eff.x * size.x, eff.y * size.y, size.x, size.y);
     else camera.clearViewOffset();
   }
 
@@ -316,11 +319,19 @@ export function createStage(host, opts = {}) {
     if (!crown) return;
     const aspect = size.x / size.y;
     const sh = shift();
-    const vh = Math.tan((camera.fov * deg) / 2) * (1 - 2 * Math.abs(sh.y));
-    const hh = Math.tan((camera.fov * deg) / 2) * aspect * (1 - 2 * Math.abs(sh.x));
+    const t = Math.tan((camera.fov * deg) / 2);
+    const band = sh.band || 1 - 2 * Math.abs(sh.y);
+    const vh = t * band;
+    const hh = t * aspect * (1 - 2 * Math.abs(sh.x));
     const w = (o.fitWidth || 2.6) / 2;
     const h = (crown.height * 1.25 + 0.35) / 2;
-    distT = Math.max(w / hh, h / vh) * (o.margin || 1.12) + 1;
+    const byW = w / hh;
+    const byH = h / vh;
+    let y = sh.y;
+    if (sh.band && byW > byH) y -= (band - (band * byH) / byW) / 2;
+    eff = { x: sh.x, y };
+    applyShift();
+    distT = Math.max(byW, byH) * (o.margin || 1.12) + 1;
   }
 
   const v3 = new THREE.Vector3();
@@ -546,6 +557,11 @@ export function createStage(host, opts = {}) {
   return {
     renderer,
     setCrown,
+    // re-measure the layout (after fonts load, say) without a resize
+    reframe() {
+      frame();
+      needs = true;
+    },
     setLight,
     view,
     snapshot,
