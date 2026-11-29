@@ -63,12 +63,12 @@ function envTexture(renderer, dark) {
     scene.add(m);
   };
 
-  panel(8, 3.6, new THREE.Color(6.0, 5.6, 5.0), [0, 6.5, 1.5], [0, 0, 0]);
-  panel(1.8, 7, new THREE.Color(4.2, 3.2, 2.2), [6.5, 2, 3.5], [0, 0, 0]);
-  panel(1.6, 7, new THREE.Color(1.8, 0.8, 0.9), [-6.5, 1.5, -2.5], [0, 0, 0]);
-  panel(5, 1.6, new THREE.Color(2.2, 1.9, 1.7), [0, -3.4, 4], [0, 0, 0]);
-  panel(4, 4, new THREE.Color(2.6, 2.4, 2.6), [0, 1.5, 7], [0, 0, 0]);
-  panel(2.4, 2.4, new THREE.Color(1.2, 1.4, 1.8), [-4, 3, 5], [0, 0, 0]);
+  panel(8, 3.6, new THREE.Color(2.9, 2.7, 2.4), [0, 6.5, 1.5], [0, 0, 0]);
+  panel(1.8, 7, new THREE.Color(2.3, 1.75, 1.2), [6.5, 2, 3.5], [0, 0, 0]);
+  panel(1.6, 7, new THREE.Color(1.1, 0.5, 0.55), [-6.5, 1.5, -2.5], [0, 0, 0]);
+  panel(5, 1.6, new THREE.Color(1.3, 1.15, 1.0), [0, -3.4, 4], [0, 0, 0]);
+  panel(4, 4, new THREE.Color(1.5, 1.4, 1.5), [0, 1.5, 7], [0, 0, 0]);
+  panel(2.4, 2.4, new THREE.Color(0.8, 0.9, 1.2), [-4, 3, 5], [0, 0, 0]);
 
   const rt = pmrem.fromScene(scene, 0.04);
   pmrem.dispose();
@@ -88,23 +88,59 @@ function buildCrown(quality) {
   const swagGems = hi ? 30 : 16;
   const peaks = 8;
 
-  const gemGeo = new THREE.OctahedronGeometry(1, 0);
+  /* round brilliant: table, crown, girdle, pavilion */
+  const gemGeo = (() => {
+    const seg = 12;
+    const girdle = 1, table = 0.56, crownH = 0.36, pavH = 1.12;
+    const ring = (r, y, off) => {
+      const a = [];
+      for (let i = 0; i < seg; i += 1) {
+        const t = (i / seg) * TAU + off;
+        a.push(new THREE.Vector3(Math.cos(t) * r, y, Math.sin(t) * r));
+      }
+      return a;
+    };
+    const T = ring(table, crownH, Math.PI / seg);
+    const G = ring(girdle, 0, 0);
+    const Gm = ring(girdle * 0.9, -0.07, Math.PI / seg);
+    const apex = new THREE.Vector3(0, -pavH, 0);
+    const pos = [];
+    const tri = (a, b, c) => pos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
+    const top = new THREE.Vector3(0, crownH, 0);
+    for (let i = 0; i < seg; i += 1) {
+      const j = (i + 1) % seg;
+      tri(top, T[i], T[j]);
+      tri(T[i], G[i], G[j]);
+      tri(T[i], G[j], T[j]);
+      tri(G[i], Gm[i], Gm[j]);
+      tri(G[i], Gm[j], G[j]);
+      tri(Gm[i], apex, Gm[j]);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.computeVertexNormals();
+    return g;
+  })();
   const crystal = new THREE.MeshPhysicalMaterial({
-    color: 0xfffdf9,
-    metalness: 0.34,
+    color: 0x33343c,
+    metalness: 0,
     roughness: 0.02,
-    envMapIntensity: 2.8,
+    envMapIntensity: 5.4,
     clearcoat: 1,
     clearcoatRoughness: 0.02,
     iridescence: 0.45,
-    iridescenceIOR: 1.7,
-    flatShading: true
+    iridescenceIOR: 2.0,
+    ior: 2.4,
+    reflectivity: 1,
+    specularIntensity: 1,
+    flatShading: true,
+    side: THREE.DoubleSide
   });
   const gold = new THREE.MeshStandardMaterial({
-    color: 0xb08f60,
+    color: 0xa8803f,
     metalness: 1,
-    roughness: 0.34,
-    envMapIntensity: 1.3,
+    roughness: 0.32,
+    envMapIntensity: 1.35,
     side: THREE.DoubleSide
   });
   const velvet = new THREE.MeshStandardMaterial({
@@ -136,6 +172,23 @@ function buildCrown(quality) {
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -bandH / 2 + 0.004;
   group.add(floor);
+
+  const shCanvas = document.createElement('canvas');
+  shCanvas.width = 128; shCanvas.height = 128;
+  const shCtx = shCanvas.getContext('2d');
+  const shGrad = shCtx.createRadialGradient(64, 64, 6, 64, 64, 62);
+  shGrad.addColorStop(0, 'rgba(0,0,0,0.6)');
+  shGrad.addColorStop(0.5, 'rgba(0,0,0,0.26)');
+  shGrad.addColorStop(1, 'rgba(0,0,0,0)');
+  shCtx.fillStyle = shGrad; shCtx.fillRect(0, 0, 128, 128);
+  const shadowTex = new THREE.CanvasTexture(shCanvas);
+  const contact = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.4, 3.4),
+    new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.85 })
+  );
+  contact.rotation.x = -Math.PI / 2;
+  contact.position.y = -bandH / 2 - 0.015;
+  group.add(contact);
 
   [-0.043, 0.043].forEach((y) => {
     const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.006, 6, 96), gold);
@@ -244,6 +297,14 @@ function buildCrown(quality) {
   });
   mesh.instanceMatrix.needsUpdate = true;
 
+  const tint = new THREE.Color();
+  gems.forEach((g, i) => {
+    const t = rng();
+    tint.setHSL(0.6, 0.06 + t * 0.1, 0.82 + t * 0.1);
+    mesh.setColorAt(i, tint);
+  });
+  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+
   /* sparkles */
   const sparkPositions = [];
   const sparkPhase = [];
@@ -262,9 +323,9 @@ function buildCrown(quality) {
   const sparkMat = new THREE.ShaderMaterial({
     uniforms: {
       uTime: { value: 0 },
-      uSize: { value: 22 },
+      uSize: { value: 13 },
       uColor: { value: new THREE.Color(0xfff3dc) },
-      uOpacity: { value: 0.9 }
+      uOpacity: { value: 0.42 }
     },
     vertexShader: `
       attribute float aPhase;
@@ -311,7 +372,7 @@ function makeStage(el, mode, quality) {
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, quality > 0.5 ? 1.75 : 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = 0.95;
   renderer.setClearAlpha(0);
   renderer.domElement.style.position = 'absolute';
   renderer.domElement.style.inset = '0';
@@ -321,15 +382,15 @@ function makeStage(el, mode, quality) {
   el.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
-  camera.position.set(0, 0.45, 3.3);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
+  camera.position.set(0, 0.42, 3.05);
   const target = new THREE.Vector3(0, 0.28, 0);
 
   const crown = buildCrown(quality);
   crown.group.position.y = 0.02;
   scene.add(crown.group);
 
-  const key = new THREE.DirectionalLight(0xfff1de, 3.0);
+  const key = new THREE.DirectionalLight(0xfff1de, 2.2);
   key.position.set(2.4, 3.4, 2.2);
   scene.add(key);
 
@@ -341,9 +402,19 @@ function makeStage(el, mode, quality) {
   under.position.set(1.6, -1.4, 1.2);
   scene.add(under);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.22));
+  const fill = new THREE.DirectionalLight(0xdfe8ff, 1.1);
+  fill.position.set(-2.8, 1.6, 2.6);
+  scene.add(fill);
 
-  key.userData.base = 3.0;
+  const spark = new THREE.PointLight(0xffffff, 26, 9, 2);
+  spark.position.set(1.1, 2.2, 1.9);
+  scene.add(spark);
+
+  scene.add(new THREE.AmbientLight(0xfff0e0, 0.14));
+
+  fill.userData.base = 1.1;
+  spark.userData.base = 26;
+  key.userData.base = 2.2;
   rim.userData.base = 40;
   under.userData.base = 9;
 
