@@ -1,4 +1,5 @@
-import { PIECES, tray, buildMessage, savedDesign } from './store.js';
+import { PIECES, tray, buildMessage, savedDesign, court } from './store.js';
+import { sound } from './sound.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -10,16 +11,15 @@ const root = document.documentElement;
 const themeBtn = $('#themeBtn');
 
 function paintTheme() {
-  const dark = root.dataset.theme !== 'light';
-  themeBtn.setAttribute('aria-pressed', String(!dark));
-  themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  const dark = root.dataset.theme === 'dark';
+  themeBtn.setAttribute('aria-pressed', String(dark));
+  themeBtn.setAttribute('aria-label', dark ? 'Switch to the day court' : 'Switch to the night court');
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#0b0406' : '#f4ede4');
-  document.dispatchEvent(new CustomEvent('dc:theme', { detail: { dark } }));
+  if (meta) meta.setAttribute('content', dark ? '#15101a' : '#f6f3ec');
 }
 
 themeBtn.addEventListener('click', () => {
-  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
   root.dataset.theme = next;
   try {
     localStorage.setItem('dc-theme', next);
@@ -29,7 +29,7 @@ themeBtn.addEventListener('click', () => {
   paintTheme();
 });
 
-if (!root.dataset.theme) root.dataset.theme = 'dark';
+if (!root.dataset.theme) root.dataset.theme = 'light';
 paintTheme();
 
 /* nav */
@@ -46,7 +46,7 @@ if (hero) {
 }
 
 /* reveal */
-const revealTargets = $$('.sec-head, .vitrine__body, .interlude, .studio, .mirror__copy, .mirror__glass, .craft__grid > *, .fitting__head, .card');
+const revealTargets = $$('main .act-head, .ledger > *, .niches, .placard, .throne__quote, .studio, .crowning > *, .decree, .patent__controls, .summons__side, .summons__card');
 revealTargets.forEach((el) => el.classList.add('reveal'));
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(
@@ -82,7 +82,7 @@ function renderTray() {
     trayBody.replaceChildren();
     const p = document.createElement('p');
     p.className = 'tray-empty';
-    p.textContent = 'Nothing in the tray yet. Add a piece from the collection and it will wait here.';
+    p.textContent = 'The coffer is empty. Add a piece from the treasury and it will wait here.';
     trayBody.appendChild(p);
     trayToFit.disabled = true;
     trayClear.hidden = true;
@@ -176,14 +176,14 @@ function openPiece(id) {
     el.loading = 'lazy';
     pieceGallery.appendChild(el);
   });
-  pieceAdd.textContent = tray.has(id) ? 'In your tray' : 'Add to tray';
+  pieceAdd.textContent = tray.has(id) ? 'In your coffer' : 'Add to coffer';
   pieceDialog.showModal();
 }
 
 pieceAdd.addEventListener('click', () => {
   if (!currentPiece) return;
   tray.add(currentPiece);
-  pieceAdd.textContent = 'In your tray';
+  pieceAdd.textContent = 'In your coffer';
   syncVitrine();
 });
 
@@ -192,30 +192,20 @@ $('#pieceFit').addEventListener('click', () => {
   pieceDialog.close();
 });
 
-/* collection vitrine: the list on the left lights the photo on the right */
+/* the treasury: five rooms; the one you stand in names its piece on the placard */
 const vitrineItems = $$('.vit');
-const photos = $('#vitrinePhotos');
+const vitrineName = $('#vitrineName');
 const vitrineLine = $('#vitrineLine');
 const vitrineAdd = $('#vitrineAdd');
 let shown = 'vow';
-Object.values(PIECES).forEach((piece) => {
-  const img = document.createElement('img');
-  img.src = piece.images[0].src;
-  img.alt = piece.images[0].alt;
-  img.width = 738;
-  img.height = 982;
-  img.loading = 'lazy';
-  img.dataset.piece = piece.id;
-  photos.appendChild(img);
-});
 function syncVitrine() {
-  vitrineAdd.textContent = tray.has(shown) ? 'In your tray' : 'Add to tray';
+  vitrineAdd.textContent = tray.has(shown) ? 'In your coffer' : 'Add to coffer';
 }
 function showPiece(id) {
   if (!PIECES[id]) return;
   shown = id;
   vitrineItems.forEach((li) => li.classList.toggle('is-on', li.dataset.piece === id));
-  $$('img', photos).forEach((img) => img.classList.toggle('is-on', img.dataset.piece === id));
+  vitrineName.textContent = PIECES[id].name;
   vitrineLine.textContent = PIECES[id].line;
   syncVitrine();
 }
@@ -225,7 +215,10 @@ vitrineItems.forEach((li) => {
     if (e.pointerType === 'mouse') showPiece(id);
   });
   $('button', li).addEventListener('focus', () => showPiece(id));
-  $('button', li).addEventListener('click', () => openPiece(id));
+  $('button', li).addEventListener('click', () => {
+    showPiece(id);
+    openPiece(id);
+  });
 });
 $('#vitrineOpen').addEventListener('click', () => openPiece(shown));
 vitrineAdd.addEventListener('click', () => {
@@ -307,8 +300,20 @@ form.addEventListener('submit', (event) => {
     design: savedDesign.get()
   });
   fitResultText.textContent = message;
+  $('#announceName').textContent = name.value.trim();
+  const when = new Date(date.value + 'T12:00:00');
+  const timeText = $('#fitTime').selectedOptions[0].textContent.toLowerCase();
+  $('#announceWhen').textContent =
+    'Presented at the atelier on ' + when.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ', in the ' + timeText + '.';
   fitResult.hidden = false;
   form.hidden = true;
+  sound.play('seal');
+  if (!reduceMotion.matches) {
+    const card = $('#summonsCard');
+    card.classList.remove('is-handed');
+    void card.offsetWidth;
+    card.classList.add('is-handed');
+  }
   fitResult.scrollIntoView({ behavior: smooth(), block: 'nearest' });
   copyBtn.focus({ preventScroll: true });
 });
@@ -345,6 +350,53 @@ copyBtn.addEventListener('click', async () => {
     copyBtn.textContent = 'Copy message';
   }, 2200);
 });
+
+/* the order of ceremony */
+const ceremony = $('#ceremonyDialog');
+$('#ceremonyBtn').addEventListener('click', () => ceremony.showModal());
+$$('a', ceremony).forEach((a) => a.addEventListener('click', () => ceremony.close()));
+
+/* sound: off until asked for */
+const soundBtn = $('#soundBtn');
+function paintSound(on) {
+  soundBtn.setAttribute('aria-pressed', String(on));
+  soundBtn.setAttribute('aria-label', on ? 'Sound is on. Turn sound off' : 'Sound is off. Turn sound on');
+}
+sound.subscribe(paintSound);
+paintSound(sound.on());
+soundBtn.addEventListener('click', () => {
+  sound.set(!sound.on());
+  sound.play('chime');
+});
+
+/* the entrance */
+function enterCourt() {
+  const btn = $('#enterBtn');
+  btn.classList.remove('is-pressed');
+  void btn.offsetWidth;
+  btn.classList.add('is-pressed');
+  sound.play('seal');
+  window.setTimeout(() => goTo('#craft'), reduceMotion.matches ? 0 : 320);
+}
+$('#enterBtn').addEventListener('click', enterCourt);
+$('#enterSound').addEventListener('click', () => {
+  sound.set(true);
+  enterCourt();
+});
+
+/* the court remembers your name and rank between the crowning and the letters */
+const courtName = $('#courtName');
+const decreeNameIn = $('#decreeNameIn');
+function paintCourt(c) {
+  if (document.activeElement !== courtName) courtName.value = c.name;
+  if (document.activeElement !== decreeNameIn) decreeNameIn.value = c.name;
+  const r = $('input[name="rank"][value="' + c.rank + '"]');
+  if (r) r.checked = true;
+}
+court.subscribe(paintCourt);
+paintCourt(court.get());
+[courtName, decreeNameIn].forEach((input) => input.addEventListener('input', () => court.set({ name: input.value })));
+$$('input[name="rank"]').forEach((r) => r.addEventListener('change', () => court.set({ rank: r.value })));
 
 /* helpers */
 function smooth() {
@@ -403,3 +455,4 @@ if (has3d) {
   );
 }
 whenNear($('#mirror'), () => import('./mirror.js').then((m) => m.startMirror({ goTo, has3d })));
+whenNear($('#decree'), () => import('./decree.js').then((m) => m.startDecree({ goTo, reduce: reduceMotion.matches })));

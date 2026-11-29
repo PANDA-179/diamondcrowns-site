@@ -215,3 +215,36 @@ export const savedDesign = {
     return () => dListeners.delete(fn);
   }
 };
+
+// The court: the name and rank the visitor is crowned under, shared by the crowning and the letters.
+const CKEY = 'dc-court';
+const RANKS = ['queen', 'princess', 'king', 'prince', 'none'];
+let courtState = { name: '', rank: 'queen' };
+try {
+  const c = JSON.parse(sessionStorage.getItem(CKEY) || 'null');
+  if (c && typeof c.name === 'string') courtState = { name: c.name.slice(0, 24), rank: RANKS.includes(c.rank) ? c.rank : 'queen' };
+} catch (err) {
+  /* start fresh */
+}
+const cListeners = new Set();
+export const court = {
+  get() {
+    return courtState;
+  },
+  set(patch) {
+    const next = { ...courtState, ...patch };
+    next.name = String(next.name || '').slice(0, 24);
+    if (!RANKS.includes(next.rank)) next.rank = 'queen';
+    courtState = next;
+    try {
+      sessionStorage.setItem(CKEY, JSON.stringify(courtState));
+    } catch (err) {
+      /* fine for this visit */
+    }
+    cListeners.forEach((fn) => fn(courtState));
+  },
+  subscribe(fn) {
+    cListeners.add(fn);
+    return () => cListeners.delete(fn);
+  }
+};

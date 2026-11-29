@@ -201,7 +201,7 @@ export function gemMaterial(envCube, stone = 'clear') {
       uBody: { value: s.body },
       uGain: { value: 1.15 },
       uContrast: { value: 1.6 },
-      uFire: { value: 1 }
+      uFire: { value: 0.6 }
     }
   });
 }
@@ -245,7 +245,7 @@ export function flareMaterial() {
   return new THREE.ShaderMaterial({
     vertexShader: flareVert,
     fragmentShader: flareFrag,
-    uniforms: { uScale: { value: 600 }, uColor: { value: new THREE.Color(1, 0.97, 0.92) } },
+    uniforms: { uScale: { value: 260 }, uColor: { value: new THREE.Color(1, 0.97, 0.92) } },
     transparent: true,
     depthWrite: false,
     depthTest: true,

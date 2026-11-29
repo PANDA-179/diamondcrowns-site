@@ -1,26 +1,25 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diamond Crowns | Crystal crowns, tiaras and parures</title>
-<meta name="description" content="Crystal crowns, tiaras and bridal parures. See the collection, compose your own crown in a live 3D atelier, and try it on before the fitting.">
+<title>Diamond Crowns | Crowns, tiaras and parures for the day you are crowned</title>
+<meta name="description" content="Crystal crowns, tiaras and bridal parures. Walk the treasury, have a crown devised for you in the live atelier, and be crowned in the mirror before the fitting.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0406">
-<meta property="og:title" content="Diamond Crowns | Wear the light">
-<meta property="og:description" content="Crystal crowns, tiaras and bridal parures. Compose your own in the live atelier.">
+<meta name="theme-color" content="#f6f3ec">
+<meta property="og:title" content="Diamond Crowns | For the day you are crowned">
+<meta property="og:description" content="Crystal crowns, tiaras and bridal parures. Have one devised for you in the live atelier.">
 <meta property="og:image" content="assets/img/vow-2.jpg">
 <meta property="og:type" content="website">
-<link rel="preload" href="assets/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="vendor/three.js">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0406'/%3E%3Cpath d='M6 22l2-11 5 6 3-9 3 9 5-6 2 11z' fill='none' stroke='%23e6c48a' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='4' fill='%234b1e5a'/%3E%3Cpath d='M8 33Q11.6 19 15.2 33Q18.8 13 22.4 33Q24 9 25.6 33Q29.2 13 32.8 33Q36.4 19 40 33' fill='none' stroke='%23f6f3ec' stroke-width='1.6'/%3E%3Cpath d='M8 36H40' stroke='%23f6f3ec' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=21">
 <script>
   try {
     var saved = localStorage.getItem('dc-theme');
     if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-    else if (window.matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light';
   } catch (e) {}
   document.documentElement.classList.add('js');
 </script>
@@ -28,102 +27,162 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="g-crown" viewBox="0 0 48 32">
+    <path d="M6 25Q9.6 11 13.2 25Q16.8 6 20.4 25Q24 1 27.6 25Q31.2 6 34.8 25Q38.4 11 42 25" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <path d="M5 25.5H43M6.5 29H41.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="9.6" cy="15.4" r="1.15" fill="currentColor"/><circle cx="16.8" cy="12.2" r="1.15" fill="currentColor"/><circle cx="24" cy="9.2" r="1.4" fill="currentColor"/><circle cx="31.2" cy="12.2" r="1.15" fill="currentColor"/><circle cx="38.4" cy="15.4" r="1.15" fill="currentColor"/>
+  </symbol>
+  <symbol id="g-ermine" viewBox="0 0 10 16">
+    <circle cx="5" cy="1.6" r="1.25" fill="currentColor"/><circle cx="2.4" cy="3.6" r="1.1" fill="currentColor"/><circle cx="7.6" cy="3.6" r="1.1" fill="currentColor"/>
+    <path d="M5 4.6C4.2 8.6 3.3 11.6 1.6 15L5 13.2L8.4 15C6.7 11.6 5.8 8.6 5 4.6Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
 <header class="nav" id="nav">
+  <div class="nav__left">
+    <button class="nav__menu" id="ceremonyBtn" type="button" aria-haspopup="dialog">
+      <span class="nav__menu-lines" aria-hidden="true"></span><span>Ceremony</span>
+    </button>
+    <nav class="nav__links" aria-label="Order of ceremony">
+      <a href="#collection"><span class="rn">III</span>Treasury</a>
+      <a href="#atelier"><span class="rn">IV</span>Atelier</a>
+      <a href="#mirror"><span class="rn">V</span>Crowning</a>
+    </nav>
+  </div>
   <a class="nav__mark" href="#top" aria-label="Diamond Crowns, back to top">
-    <svg class="nav__glyph" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M3 20l2.2-13 5.6 6.4L16 3l5.2 10.4L26.8 7 29 20z"/><path d="M3 22.5h26"/></svg>
+    <svg class="nav__glyph" aria-hidden="true" focusable="false"><use href="#g-crown"/></svg>
     <span class="nav__name">Diamond Crowns</span>
   </a>
-  <nav class="nav__links" aria-label="Sections">
-    <a href="#collection">Collection</a>
-    <a href="#atelier">Atelier</a>
-    <a href="#mirror">Mirror</a>
-    <a href="#fitting">Fitting</a>
-  </nav>
   <div class="nav__tools">
-    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light theme" aria-pressed="false">
+    <button class="tool-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Sound is off. Turn sound on">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="i-wave" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="i-mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    </button>
+    <button class="tool-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to the night court">
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4.2"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
     </button>
-    <button class="tray-btn" id="trayBtn" type="button" aria-haspopup="dialog">
-      <span class="tray-btn__label">Tray</span>
-      <span class="tray-btn__count" id="trayCount" aria-live="polite">0</span>
+    <button class="coffer-btn" id="trayBtn" type="button" aria-haspopup="dialog">
+      <span class="coffer-btn__label">Coffer</span>
+      <span class="coffer-btn__count" id="trayCount" aria-live="polite">0</span>
     </button>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="hero" id="top" aria-labelledby="heroTitle">
+  <section class="hero vault" id="top" aria-labelledby="heroTitle">
     <div class="hero__stage" id="heroStage" aria-hidden="true"></div>
+    <svg class="hero__glyph" aria-hidden="true" focusable="false"><use href="#g-crown"/></svg>
     <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__copy">
-      <p class="eyebrow">Crystal crowns, tiaras and parures</p>
-      <h1 class="hero__title" id="heroTitle"><span class="hero__line">Wear</span> <span class="hero__line"><em>the light.</em></span></h1>
-      <p class="hero__sub">Crowns, tiaras and full parures for the bride who was born to shine. Choose one from the collection, or compose your own, stone by stone.</p>
-      <div class="hero__cta">
-        <a class="btn btn--gold" href="#atelier">Compose your crown</a>
-        <a class="btn btn--line" href="#collection">See the collection</a>
+      <p class="hero__act"><span class="rn">I</span>The Procession</p>
+      <h1 class="hero__title" id="heroTitle"><span class="hero__line">For the day</span> <span class="hero__line">you are crowned</span></h1>
+      <p class="hero__sub">Crystal crowns, tiaras and parures for brides who enter like royalty. Choose one from the treasury, or have the atelier devise your own.</p>
+      <div class="hero__enter">
+        <button class="seal-btn" type="button" id="enterBtn">
+          <span class="seal-btn__wax" aria-hidden="true"><svg><use href="#g-crown"/></svg></span>
+          <span class="seal-btn__text">Enter the court</span>
+        </button>
+        <button class="link-btn link-btn--light" type="button" id="enterSound">Enter with sound</button>
       </div>
     </div>
-    <p class="hero__caption" aria-hidden="true"><span class="hero__dot"></span><span id="heroCaption">Rendered live. Move to turn the light.</span></p>
+    <p class="hero__caption" aria-hidden="true"><span id="heroCaption">Rendered live. Move to turn the light.</span></p>
   </section>
 
-  <section class="vitrine" id="collection" aria-labelledby="collectionTitle">
-    <header class="sec-head">
-      <p class="eyebrow">The collection</p>
-      <h2 class="h2" id="collectionTitle">Five pieces, one line of light.</h2>
-      <p class="lede">Crystal and gold tone, photographed on velvet in one light. The same curve carries from crown to earring.</p>
+  <section class="house" id="craft" aria-labelledby="craftTitle">
+    <header class="act-head">
+      <p class="act"><span class="rn">II</span>The House</p>
+      <h2 class="h2" id="craftTitle">Every bride is crowned once.</h2>
+      <p class="lede">So the house makes each piece the way a treasury would keep it: clear stones, one honest light, and a case to carry it home in.</p>
     </header>
-    <div class="vitrine__body">
-      <ol class="vitrine__list" id="vitrineList">
-        <li class="vit" data-piece="vow">
-          <img class="vit__thumb" src="assets/img/vow-2.jpg" alt="The Vow tiara close up, scalloped arches of crystal" width="738" height="982" loading="lazy">
-          <button class="vit__btn" type="button" data-open="vow"><span class="vit__no">01</span><span class="vit__name">Vow</span><span class="vit__kind">Swag tiara parure</span></button>
-        </li>
-        <li class="vit" data-piece="emerald">
-          <img class="vit__thumb" src="assets/img/emerald-1.jpg" alt="An emerald and crystal necklace with matching earrings" width="738" height="973" loading="lazy">
-          <button class="vit__btn" type="button" data-open="emerald"><span class="vit__no">02</span><span class="vit__name">Emerald Court</span><span class="vit__kind">Emerald parure</span></button>
-        </li>
-        <li class="vit" data-piece="celeste">
-          <img class="vit__thumb" src="assets/img/celeste-1.jpg" alt="A gold tone starburst crown resting on red velvet" width="738" height="985" loading="lazy">
-          <button class="vit__btn" type="button" data-open="celeste"><span class="vit__no">03</span><span class="vit__name">Celeste</span><span class="vit__kind">Starburst crown</span></button>
-        </li>
-        <li class="vit" data-piece="line">
-          <img class="vit__thumb" src="assets/img/line-2.jpg" alt="A crystal necklace, earrings, ring and bracelet in a black display box" width="738" height="984" loading="lazy">
-          <button class="vit__btn" type="button" data-open="line"><span class="vit__no">04</span><span class="vit__name">Line</span><span class="vit__kind">Crystal line parure</span></button>
-        </li>
-        <li class="vit" data-piece="sovereign">
-          <img class="vit__thumb" src="assets/img/sovereign-1.jpg" alt="A pave crystal dome crown above a necklace and earrings on red velvet" width="738" height="974" loading="lazy">
-          <button class="vit__btn" type="button" data-open="sovereign"><span class="vit__no">05</span><span class="vit__name">Sovereign</span><span class="vit__kind">Dome crown parure</span></button>
-        </li>
+    <div class="ledger">
+      <div class="ledger__plates">
+        <figure class="plate plate--tall"><img src="assets/img/vow-1.jpg" alt="A crystal tiara, necklace and earrings set out on a black tray against red velvet" width="738" height="982" loading="lazy"></figure>
+        <figure class="plate plate--small"><img src="assets/img/emerald-2.jpg" alt="Green stones hanging between clear crystal flowers" width="738" height="985" loading="lazy"></figure>
+      </div>
+      <ol class="ledger__list">
+        <li><span class="ledger__rn" aria-hidden="true">I</span><div><h3>The stone</h3><p>Clear crystal throughout, with emerald where the design asks for colour. The house calls crystal crystal; nothing here is sold as diamond.</p></div></li>
+        <li><span class="ledger__rn" aria-hidden="true">II</span><div><h3>The setting</h3><p>The collection is set in gold tone. In the atelier you can also try silver and rose gold tone, and the house confirms what it can make with you at the fitting.</p></div></li>
+        <li><span class="ledger__rn" aria-hidden="true">III</span><div><h3>One light</h3><p>Every set is photographed on velvet in the same light. What you see in the treasury is the piece that arrives.</p></div></li>
+        <li><span class="ledger__rn" aria-hidden="true">IV</span><div><h3>The case</h3><p>Each piece comes in the black tray or box it was photographed in, ready for the morning of the day.</p></div></li>
       </ol>
-      <figure class="vitrine__frame" id="vitrineFrame" aria-live="polite">
-        <div class="vitrine__photos" id="vitrinePhotos"></div>
-        <figcaption class="vitrine__cap">
-          <p class="vitrine__line" id="vitrineLine"></p>
-          <div class="vitrine__actions">
-            <button class="btn btn--gold btn--sm" type="button" id="vitrineOpen">View the piece</button>
-            <button class="btn btn--line btn--sm" type="button" id="vitrineAdd">Add to tray</button>
-          </div>
-        </figcaption>
-      </figure>
     </div>
   </section>
 
-  <section class="interlude" aria-label="A line from the label">
-    <p class="interlude__quote">Some pieces don't need to compete for attention. <em>They simply own it.</em></p>
-    <p class="interlude__credit">From the label's own caption</p>
+  <section class="treasury" id="collection" aria-labelledby="collectionTitle">
+    <header class="act-head act-head--centre">
+      <p class="act"><span class="rn">III</span>The Treasury</p>
+      <h2 class="h2" id="collectionTitle">Five pieces, five rooms.</h2>
+      <p class="lede">Each piece is kept in its own room of the treasury. Step into one to see it close.</p>
+    </header>
+    <ol class="niches" id="vitrineList">
+      <li class="vit niche niche--lapis" data-piece="celeste">
+        <button class="vit__btn niche__btn" type="button" data-open="celeste">
+          <span class="niche__arch"><img src="assets/img/celeste-1.jpg" alt="A gold tone starburst crown resting on red velvet" width="738" height="985" loading="lazy"></span>
+          <span class="niche__room">The Lapis Room</span>
+          <span class="vit__name niche__name">Celeste</span>
+          <span class="vit__kind niche__kind">Starburst crown</span>
+        </button>
+      </li>
+      <li class="vit niche niche--malachite" data-piece="emerald">
+        <button class="vit__btn niche__btn" type="button" data-open="emerald">
+          <span class="niche__arch"><img src="assets/img/emerald-1.jpg" alt="An emerald and crystal necklace with matching earrings" width="738" height="973" loading="lazy"></span>
+          <span class="niche__room">The Malachite Room</span>
+          <span class="vit__name niche__name">Emerald Court</span>
+          <span class="vit__kind niche__kind">Emerald parure</span>
+        </button>
+      </li>
+      <li class="vit niche niche--ermine niche--centre" data-piece="vow">
+        <button class="vit__btn niche__btn" type="button" data-open="vow">
+          <span class="niche__arch"><img src="assets/img/vow-2.jpg" alt="The Vow tiara close up, scalloped arches of crystal" width="738" height="982" loading="lazy"></span>
+          <span class="niche__room">The Ermine Room</span>
+          <span class="vit__name niche__name">Vow</span>
+          <span class="vit__kind niche__kind">Swag tiara parure</span>
+        </button>
+      </li>
+      <li class="vit niche niche--silver" data-piece="line">
+        <button class="vit__btn niche__btn" type="button" data-open="line">
+          <span class="niche__arch"><img src="assets/img/line-2.jpg" alt="A crystal necklace, earrings, ring and bracelet in a black display box" width="738" height="984" loading="lazy"></span>
+          <span class="niche__room">The Silver Room</span>
+          <span class="vit__name niche__name">Line</span>
+          <span class="vit__kind niche__kind">Crystal line parure</span>
+        </button>
+      </li>
+      <li class="vit niche niche--crimson" data-piece="sovereign">
+        <button class="vit__btn niche__btn" type="button" data-open="sovereign">
+          <span class="niche__arch"><img src="assets/img/sovereign-1.jpg" alt="A pave crystal dome crown above a necklace and earrings on red velvet" width="738" height="974" loading="lazy"></span>
+          <span class="niche__room">The Crimson Room</span>
+          <span class="vit__name niche__name">Sovereign</span>
+          <span class="vit__kind niche__kind">Dome crown parure</span>
+        </button>
+      </li>
+    </ol>
+    <div class="placard" aria-live="polite">
+      <svg class="placard__spot" aria-hidden="true" focusable="false"><use href="#g-ermine"/></svg>
+      <p class="placard__name" id="vitrineName">Vow</p>
+      <p class="placard__line" id="vitrineLine"></p>
+      <div class="placard__actions">
+        <button class="btn btn--royal btn--sm" type="button" id="vitrineOpen">View the piece</button>
+        <button class="btn btn--line btn--sm" type="button" id="vitrineAdd">Add to coffer</button>
+      </div>
+    </div>
   </section>
 
-  <section class="atelier" id="atelier" aria-labelledby="atelierTitle">
-    <header class="sec-head sec-head--wide">
-      <p class="eyebrow">The atelier</p>
-      <h2 class="h2" id="atelierTitle">Compose a crown. Watch it catch the light.</h2>
-      <p class="lede">Every stone here is cut, set and lit live, the way it would sit in the room. Change the shape, the metal or the light, and the crown rebuilds around you.</p>
+  <section class="throne" aria-label="A line from the house">
+    <p class="throne__quote">Some pieces don't need to compete for attention. <em>They simply own it.</em></p>
+    <p class="throne__credit">From the house's own caption</p>
+  </section>
+
+  <section class="atelier vault" id="atelier" aria-labelledby="atelierTitle">
+    <header class="act-head act-head--wide">
+      <p class="act"><span class="rn">IV</span>The Investiture</p>
+      <h2 class="h2" id="atelierTitle">A crown devised for you.</h2>
+      <p class="lede">Every stone is cut, set and lit live, the way it would sit in the room. Choose each part in turn and the crown rebuilds on its cushion.</p>
     </header>
     <div class="studio">
       <div class="studio__stage" id="atelierStage" tabindex="0" role="img" aria-label="Your crown in live 3D. Drag, or use the arrow keys, to turn it.">
-        <div class="studio__loading" id="atelierLoading"><span class="spinner" aria-hidden="true"></span>Setting the stones</div>
+        <div class="studio__loading" id="atelierLoading"><svg class="studio__spot" aria-hidden="true" focusable="false"><use href="#g-ermine"/></svg>Setting the stones</div>
         <div class="studio__hud">
           <p class="studio__count"><span class="studio__num" id="stoneCount">0</span> stones</p>
           <p class="studio__note" id="lightNote"></p>
@@ -136,78 +195,118 @@
         </div>
         <p class="studio__drag" aria-hidden="true">Drag to turn</p>
       </div>
-      <form class="panel" id="atelierForm" aria-label="Compose your crown">
+      <form class="panel" id="atelierForm" aria-label="Devise your crown">
         <div class="panel__groups" id="atelierGroups"></div>
         <div class="panel__actions">
-          <button class="btn btn--gold" type="button" id="designToFit">Bring it to the fitting</button>
+          <button class="btn btn--silver" type="button" id="designToFit">Bring it to the fitting</button>
           <div class="panel__row">
-            <button class="btn btn--line btn--sm" type="button" id="designSave">Save a render</button>
-            <button class="btn btn--line btn--sm" type="button" id="designLink">Copy link</button>
-            <button class="btn btn--line btn--sm" type="button" id="designMirror">Try it on</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="designSave">Save a render</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="designLink">Copy link</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="designMirror">Be crowned</button>
           </div>
           <p class="panel__status" id="atelierStatus" role="status"></p>
         </div>
       </form>
     </div>
-    <p class="atelier__note">A design study, not a quote. The label confirms stones, sizes and making time with you at the fitting.</p>
+    <p class="atelier__note">A design study, not a quote. The house confirms stones, sizes and making time with you at the fitting.</p>
   </section>
 
-  <section class="mirror" id="mirror" aria-labelledby="mirrorTitle">
-    <div class="mirror__copy">
-      <p class="eyebrow">The mirror</p>
-      <h2 class="h2" id="mirrorTitle">See it on you before the fitting.</h2>
-      <p class="body-copy">Add a photo of yourself, or use the camera. The crown you composed sits on top: drag it into place, size it and tilt it, then keep the picture.</p>
-      <p class="mirror__privacy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Your photo stays on this device. Nothing is uploaded.</p>
+  <section class="crowning" id="mirror" aria-labelledby="mirrorTitle">
+    <div class="crowning__intro">
+      <p class="act"><span class="rn">V</span>The Crowning</p>
+      <h2 class="h2" id="mirrorTitle">Be crowned before the day.</h2>
+      <p class="body-copy">Add a photo of yourself, or use the camera. The crown you devised is lowered into place, and the court answers.</p>
+      <fieldset class="rank" id="rankGroup">
+        <legend>You are crowned as</legend>
+        <div class="rank__opts">
+          <label class="rank__opt"><input type="radio" name="rank" value="queen" checked><span>Queen</span></label>
+          <label class="rank__opt"><input type="radio" name="rank" value="princess"><span>Princess</span></label>
+          <label class="rank__opt"><input type="radio" name="rank" value="king"><span>King</span></label>
+          <label class="rank__opt"><input type="radio" name="rank" value="prince"><span>Prince</span></label>
+          <label class="rank__opt"><input type="radio" name="rank" value="none"><span>No title</span></label>
+        </div>
+      </fieldset>
+      <div class="field field--line">
+        <label for="courtName">Your first name</label>
+        <input id="courtName" type="text" maxlength="24" autocomplete="given-name" spellcheck="false" placeholder="As the court should call you">
+      </div>
+    </div>
+    <div class="mirror__glass" id="mirrorGlass">
+      <canvas class="mirror__canvas" id="mirrorCanvas" width="900" height="1200" tabindex="0" aria-label="Your photo with the crown placed on it. Arrow keys move the crown."></canvas>
+      <video class="mirror__video" id="mirrorVideo" playsinline muted></video>
+      <div class="mirror__empty" id="mirrorEmpty">
+        <svg class="mirror__empty-crown" aria-hidden="true" focusable="false"><use href="#g-crown"/></svg>
+        <p>Your photo goes here</p>
+      </div>
+      <div class="vivat" id="vivat" aria-live="polite"></div>
+    </div>
+    <div class="crowning__controls">
+      <p class="mirror__privacy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Your photo never leaves this device.</p>
       <div class="mirror__start">
-        <label class="btn btn--gold" for="mirrorFile">Add a photo</label>
+        <label class="btn btn--royal" for="mirrorFile">Add a photo</label>
         <input class="visually-hidden" id="mirrorFile" type="file" accept="image/*">
         <button class="btn btn--line" type="button" id="mirrorCam">Use the camera</button>
       </div>
       <div class="mirror__tune" id="mirrorTune" hidden>
+        <button class="btn btn--royal btn--sm" type="button" id="crownAgain">Crown me again</button>
         <label class="slider"><span>Size</span><input type="range" id="mirrorSize" min="20" max="160" value="70" step="1"></label>
         <label class="slider"><span>Tilt</span><input type="range" id="mirrorTilt" min="-30" max="30" value="0" step="1"></label>
         <div class="panel__row">
-          <button class="btn btn--gold btn--sm" type="button" id="mirrorShot" hidden>Take the photo</button>
+          <button class="btn btn--royal btn--sm" type="button" id="mirrorShot" hidden>Take the photo</button>
           <button class="btn btn--line btn--sm" type="button" id="mirrorSave">Save the picture</button>
           <button class="btn btn--line btn--sm" type="button" id="mirrorReset">Start again</button>
         </div>
       </div>
       <p class="panel__status" id="mirrorStatus" role="status"></p>
     </div>
-    <div class="mirror__glass" id="mirrorGlass">
-      <canvas class="mirror__canvas" id="mirrorCanvas" width="900" height="1200" tabindex="0" aria-label="Your photo with the crown placed on it"></canvas>
-      <video class="mirror__video" id="mirrorVideo" playsinline muted></video>
-      <div class="mirror__empty" id="mirrorEmpty">
-        <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false"><path d="M30 46l5-22 13 13 12-25 12 25 13-13 5 22z"/><ellipse cx="60" cy="88" rx="26" ry="32"/><path d="M18 150c4-22 20-32 42-32s38 10 42 32"/></svg>
-        <p>Your photo goes here</p>
+  </section>
+
+  <section class="patent" id="decree" aria-labelledby="decreeTitle">
+    <header class="act-head act-head--centre">
+      <p class="act"><span class="rn">VI</span>Letters Patent</p>
+      <h2 class="h2" id="decreeTitle">Your crown, set down in writing.</h2>
+      <p class="lede">The atelier records what it devised for you, under a seal made from your own initials. Keep it, or carry it to the fitting.</p>
+    </header>
+    <article class="decree" id="decreeCard" aria-label="Letters patent for your crown">
+      <svg class="decree__crown" aria-hidden="true" focusable="false"><use href="#g-crown"/></svg>
+      <p class="decree__kicker">Letters Patent</p>
+      <p class="decree__open">To all to whom these presents shall come, Greeting.</p>
+      <p class="decree__body">Know ye that the Atelier of Diamond Crowns has devised for <strong class="decree__name" id="decreeName">the bride</strong> <span id="decreeWork">a crown of the house's own design, to be settled at the fitting</span>.</p>
+      <p class="decree__given" id="decreeDate"></p>
+      <div class="decree__foot">
+        <div class="seal" id="decreeSeal" aria-hidden="true">
+          <span class="seal__cypher"><span class="seal__mono" id="cypher">DC</span><span class="seal__mono seal__mono--mirror" id="cypherMirror">DC</span></span>
+        </div>
+        <p class="decree__sign">Under the seal of <span id="decreeSealName">the house</span></p>
       </div>
+    </article>
+    <div class="patent__controls">
+      <div class="field field--line">
+        <label for="decreeNameIn">Name on the letters</label>
+        <input id="decreeNameIn" type="text" maxlength="24" autocomplete="given-name" spellcheck="false" placeholder="Your first name">
+      </div>
+      <div class="panel__row panel__row--centre">
+        <button class="btn btn--royal" type="button" id="sealBtn">Press the seal</button>
+        <button class="btn btn--line" type="button" id="decreeSave">Keep the letters</button>
+        <button class="btn btn--line" type="button" id="decreeToFit">Request your presentation</button>
+      </div>
+      <p class="panel__status" id="decreeStatus" role="status"></p>
     </div>
   </section>
 
-  <section class="craft" id="craft" aria-labelledby="craftTitle">
-    <header class="sec-head">
-      <p class="eyebrow">In detail</p>
-      <h2 class="h2" id="craftTitle">Close enough to count the facets.</h2>
-    </header>
-    <div class="craft__grid">
-      <figure class="craft__big"><img src="assets/img/vow-1.jpg" alt="A crystal tiara, necklace and earrings set out on a black tray against red velvet" width="738" height="982" loading="lazy"></figure>
-      <figure class="craft__a"><img src="assets/img/emerald-2.jpg" alt="Green stones hanging between clear crystal flowers" width="738" height="985" loading="lazy"></figure>
-      <figure class="craft__b"><img src="assets/img/celeste-2.jpg" alt="The starburst crown inside its black presentation box" width="738" height="985" loading="lazy"></figure>
-      <ol class="craft__notes">
-        <li><h3>One light, nothing hidden</h3><p>Every set is photographed on velvet in the same light. What you see is the piece that arrives.</p></li>
-        <li><h3>Crystal on gold tone</h3><p>Clear crystal throughout, with emerald where the design asks for colour.</p></li>
-        <li><h3>Boxed for the day</h3><p>Each piece comes in the black tray or box it was photographed in.</p></li>
+  <section class="summons" id="fitting" aria-labelledby="fittingTitle">
+    <div class="summons__side">
+      <p class="act"><span class="rn">VII</span>Presentation at Court</p>
+      <h2 class="h2" id="fittingTitle">The atelier awaits you.</h2>
+      <ol class="order">
+        <li><span class="rn">i</span>You prepare the message here, with the piece or the crown you devised.</li>
+        <li><span class="rn">ii</span>You send it to the house on Instagram.</li>
+        <li><span class="rn">iii</span>The house answers with availability, price and the next fitting slot.</li>
       </ol>
     </div>
-  </section>
-
-  <section class="fitting" id="fitting" aria-labelledby="fittingTitle">
-    <div class="fitting__head">
-      <p class="eyebrow">Fitting</p>
-      <h2 class="h2" id="fittingTitle">Tell us the piece and the day.</h2>
-      <p class="body-copy">The label answers on Instagram with availability, price and the next fitting slot.</p>
-    </div>
-    <div class="card">
+    <div class="card summons__card" id="summonsCard">
+      <div class="card__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="card__kicker">The Atelier of Diamond Crowns requests the pleasure of your presence</p>
       <form class="form" id="fitForm" novalidate>
         <div class="field">
           <label for="fitName">Your name</label>
@@ -226,8 +325,8 @@
           </select>
         </div>
         <div class="design-chip field--full" id="designChip" hidden>
-          <svg viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M3 20l2.2-13 5.6 6.4L16 3l5.2 10.4L26.8 7 29 20z"/></svg>
-          <p><span class="design-chip__label">Your composed crown</span><span id="designChipText"></span></p>
+          <svg aria-hidden="true" focusable="false"><use href="#g-crown"/></svg>
+          <p><span class="design-chip__label">The crown devised for you</span><span id="designChipText"></span></p>
           <button class="link-btn" type="button" id="designChipRemove">Remove</button>
         </div>
         <div class="field field--half">
@@ -248,15 +347,20 @@
           <textarea id="fitNote" name="note" rows="3" maxlength="600" placeholder="Wedding date, venue, the set you have in mind."></textarea>
         </div>
         <div class="form__foot field--full">
-          <button class="btn btn--gold" type="submit">Prepare the message</button>
-          <p class="form__note">This builds a message you can paste into Instagram. Nothing is sent from here.</p>
+          <button class="btn btn--royal" type="submit">Accept the summons</button>
+          <p class="form__note">This prepares a message you paste into Instagram. Nothing is sent from here.</p>
         </div>
       </form>
-      <div class="result" id="fitResult" hidden aria-live="polite">
+      <div class="result" id="fitResult" hidden>
+        <div class="announce" id="announce">
+          <p class="announce__pre">Announcing</p>
+          <p class="announce__name" id="announceName"></p>
+          <p class="announce__when" id="announceWhen"></p>
+        </div>
         <p class="result__label">Your message</p>
         <pre class="result__text" id="fitResultText"></pre>
         <div class="result__actions">
-          <button class="btn btn--gold" type="button" id="copyMsg">Copy message</button>
+          <button class="btn btn--royal" type="button" id="copyMsg">Copy message</button>
           <a class="btn btn--line" id="igLink" href="https://www.instagram.com/diamondcrowns/" target="_blank" rel="noopener">Open Instagram</a>
           <button class="link-btn" type="button" id="editMsg">Edit</button>
         </div>
@@ -265,29 +369,67 @@
   </section>
 </main>
 
-<footer class="foot">
-  <div class="foot__mark">
-    <span class="foot__name">Diamond Crowns</span>
-    <span class="foot__ar" lang="ar" dir="rtl">دياموند كراونز</span>
+<footer class="circular">
+  <div class="circular__head">
+    <svg class="circular__crown" aria-hidden="true" focusable="false"><use href="#g-crown"/></svg>
+    <p class="circular__title">Court Circular</p>
+    <p class="circular__ar" lang="ar" dir="rtl">دياموند كراونز</p>
   </div>
-  <p class="foot__note">A concept build. Nothing here is for sale, and no order is taken on this page.</p>
-  <div class="foot__links">
-    <a href="https://www.instagram.com/diamondcrowns/" target="_blank" rel="noopener">Instagram</a>
-    <a href="#top">Back to top</a>
+  <div class="circular__cols">
+    <div>
+      <h2 class="circular__h">The house</h2>
+      <p>Diamond Crowns makes crystal crowns, tiaras and parures for brides. Pieces are shown and fitted by appointment, arranged on Instagram.</p>
+      <p><a href="https://www.instagram.com/diamondcrowns/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+    <div>
+      <h2 class="circular__h">Notice</h2>
+      <p>A concept build. Nothing here is for sale and no order is taken on this page. The crowns devised in the atelier, the letters and the seal are design studies.</p>
+    </div>
+    <div>
+      <h2 class="circular__h">Order of ceremony</h2>
+      <ol class="circular__acts">
+        <li><a href="#top"><span class="rn">I</span>The Procession</a></li>
+        <li><a href="#craft"><span class="rn">II</span>The House</a></li>
+        <li><a href="#collection"><span class="rn">III</span>The Treasury</a></li>
+        <li><a href="#atelier"><span class="rn">IV</span>The Investiture</a></li>
+        <li><a href="#mirror"><span class="rn">V</span>The Crowning</a></li>
+        <li><a href="#decree"><span class="rn">VI</span>Letters Patent</a></li>
+        <li><a href="#fitting"><span class="rn">VII</span>Presentation at Court</a></li>
+      </ol>
+    </div>
   </div>
 </footer>
 
+<dialog class="ceremony" id="ceremonyDialog" aria-labelledby="ceremonyTitle">
+  <div class="ceremony__card">
+    <button class="tool-btn ceremony__close" type="button" data-close aria-label="Close the order of ceremony">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <svg class="ceremony__crown" aria-hidden="true" focusable="false"><use href="#g-crown"/></svg>
+    <h2 class="ceremony__title" id="ceremonyTitle">Order of Ceremony</h2>
+    <ol class="ceremony__acts">
+      <li><a href="#top"><span class="rn">I</span>The Procession</a></li>
+      <li><a href="#craft"><span class="rn">II</span>The House</a></li>
+      <li><a href="#collection"><span class="rn">III</span>The Treasury</a></li>
+      <li><a href="#atelier"><span class="rn">IV</span>The Investiture</a></li>
+      <li><a href="#mirror"><span class="rn">V</span>The Crowning</a></li>
+      <li><a href="#decree"><span class="rn">VI</span>Letters Patent</a></li>
+      <li><a href="#fitting"><span class="rn">VII</span>Presentation at Court</a></li>
+    </ol>
+  </div>
+</dialog>
+
 <dialog class="drawer" id="trayDialog" aria-labelledby="trayTitle">
   <div class="drawer__head">
-    <h2 id="trayTitle">Your tray</h2>
-    <button class="icon-btn" type="button" data-close aria-label="Close tray">
+    <h2 id="trayTitle">Your coffer</h2>
+    <button class="tool-btn" type="button" data-close aria-label="Close the coffer">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
   <div class="drawer__body" id="trayBody"></div>
   <div class="drawer__foot">
-    <button class="btn btn--gold" type="button" id="trayToFit">Continue to fitting</button>
-    <button class="link-btn" type="button" id="trayClear">Empty the tray</button>
+    <button class="btn btn--royal" type="button" id="trayToFit">Continue to the fitting</button>
+    <button class="link-btn" type="button" id="trayClear">Empty the coffer</button>
   </div>
 </dialog>
 
@@ -299,7 +441,7 @@
     <div class="piece__head">
       <p class="piece__kind" id="pieceKind"></p>
       <h2 class="piece__name" id="pieceTitle"></h2>
-      <button class="icon-btn piece__close" type="button" data-close aria-label="Close piece">
+      <button class="tool-btn piece__close" type="button" data-close aria-label="Close the piece">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
@@ -308,13 +450,13 @@
       <p class="body-copy" id="pieceCopy"></p>
       <dl class="specs" id="pieceSpecs"></dl>
       <div class="piece__actions">
-        <button class="btn btn--gold" type="button" id="pieceAdd">Add to tray</button>
+        <button class="btn btn--royal" type="button" id="pieceAdd">Add to coffer</button>
         <a class="btn btn--line" href="#fitting" id="pieceFit">Book a fitting</a>
       </div>
     </div>
   </div>
 </dialog>
 
-<script type="module" src="js/app.js?v=9"></script>
+<script type="module" src="js/app.js?v=21"></script>
 </body>
 </html>

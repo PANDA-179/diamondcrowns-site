@@ -1,6 +1,13 @@
-// The mirror: a photo (or the camera) with the composed crown laid on top.
+// V. The crowning: a photo (or the camera), the composed crown lowered onto it, and the court answers.
 // Everything happens in this canvas; no image leaves the device.
+import { court } from './store.js';
+import { sound } from './sound.js';
+
 const $ = (sel) => document.querySelector(sel);
+const TITLES = { queen: 'Regina', king: 'Rex', princess: 'Principissa', prince: 'Princeps' };
+const DESCENT = 1800;
+const SWEEP = 1200;
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
 export function startMirror({ has3d }) {
   const canvas = $('#mirrorCanvas');
@@ -21,6 +28,12 @@ export function startMirror({ has3d }) {
   let crown = null; // trimmed canvas of the crown
   const pos = { x: 0.5, y: 0.24 };
   let raf = 0;
+  let crowning = null; // { start } while the crown is being lowered
+  let crownRaf = 0;
+  let firstCrowning = true;
+  const vivat = $('#vivat');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let sweepCanvas = null;
 
   if (!has3d) {
     status.textContent = 'The mirror needs a browser with WebGL to draw the crown.';
@@ -92,14 +105,89 @@ export function startMirror({ has3d }) {
     if (!crown) return;
     const w = (Number(size.value) / 100) * W;
     const h = (w * crown.height) / crown.width;
+    let lift = 0;
+    let alpha = 1;
+    let sweep = -1;
+    if (crowning) {
+      const t = performance.now() - crowning.start;
+      const d = Math.min(1, t / DESCENT);
+      lift = (1 - easeOut(d)) * (pos.y * H + h);
+      alpha = Math.min(1, t / 300);
+      if (t > DESCENT) sweep = Math.min(1, (t - DESCENT) / SWEEP);
+    }
     ctx.save();
-    ctx.translate(pos.x * W, pos.y * H);
+    ctx.globalAlpha = alpha;
+    ctx.translate(pos.x * W, pos.y * H - lift);
     ctx.rotate((Number(tilt.value) * Math.PI) / 180);
     ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
     ctx.shadowBlur = w * 0.02;
     ctx.shadowOffsetY = w * 0.012;
-    ctx.drawImage(crown, -w / 2, -h / 2, w, h);
+    if (sweep >= 0 && sweep < 1) {
+      // a band of light runs across the stones, kept inside the crown's own shape
+      if (!sweepCanvas) sweepCanvas = document.createElement('canvas');
+      sweepCanvas.width = crown.width;
+      sweepCanvas.height = crown.height;
+      const g = sweepCanvas.getContext('2d');
+      g.drawImage(crown, 0, 0);
+      g.globalCompositeOperation = 'source-atop';
+      const x = (sweep * 1.6 - 0.3) * crown.width;
+      const band = g.createLinearGradient(x - crown.width * 0.18, 0, x + crown.width * 0.18, crown.height * 0.4);
+      band.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      band.addColorStop(0.5, 'rgba(255, 255, 255, 0.55)');
+      band.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      g.fillStyle = band;
+      g.fillRect(0, 0, crown.width, crown.height);
+      ctx.drawImage(sweepCanvas, -w / 2, -h / 2, w, h);
+    } else {
+      ctx.drawImage(crown, -w / 2, -h / 2, w, h);
+    }
     ctx.restore();
+  }
+
+  // --- the court answers
+  function proclaim() {
+    const c = court.get();
+    const name = c.name.trim();
+    const title = TITLES[c.rank];
+    const main = 'Vivat' + (title ? ' ' + title : '') + (name ? ' ' + name : '') + '!';
+    vivat.replaceChildren();
+    [main, 'Vivat!', 'Vivat!'].forEach((text, i) => {
+      const p = document.createElement('p');
+      p.className = 'vivat__line' + (i ? ' vivat__line--echo' : '');
+      p.textContent = text;
+      if (i) p.setAttribute('aria-hidden', 'true');
+      vivat.appendChild(p);
+    });
+    sound.play('vivat');
+  }
+
+  function crownMe() {
+    cancelAnimationFrame(crownRaf);
+    vivat.replaceChildren();
+    if (!crown || reduce.matches) {
+      crowning = null;
+      draw();
+      proclaim();
+      return;
+    }
+    crowning = { start: performance.now() };
+    let chimed = false;
+    const step = () => {
+      const t = performance.now() - crowning.start;
+      if (!chimed && t >= DESCENT) {
+        chimed = true;
+        sound.play('chime');
+      }
+      if (t >= DESCENT + SWEEP) {
+        crowning = null;
+        draw();
+        proclaim();
+        return;
+      }
+      if (!stream) draw();
+      crownRaf = requestAnimationFrame(step);
+    };
+    crownRaf = requestAnimationFrame(step);
   }
 
   function live() {
@@ -116,9 +204,17 @@ export function startMirror({ has3d }) {
     tune.hidden = false;
     glass.classList.add('is-on');
     status.textContent = msg;
-    if (!crown) refreshCrown();
-    draw();
+    const begin = () => {
+      if (firstCrowning) {
+        firstCrowning = false;
+        crownMe();
+      } else draw();
+    };
+    if (!crown) refreshCrown().then(begin);
+    else begin();
   }
+
+  $('#crownAgain').addEventListener('click', crownMe);
 
   function stopCamera() {
     if (stream) stream.getTracks().forEach((t) => t.stop());
@@ -210,6 +306,10 @@ export function startMirror({ has3d }) {
     pos.y = 0.24;
     size.value = '70';
     tilt.value = '0';
+    cancelAnimationFrame(crownRaf);
+    crowning = null;
+    firstCrowning = true;
+    vivat.replaceChildren();
     ctx.clearRect(0, 0, W, H);
     empty.hidden = false;
     tune.hidden = true;

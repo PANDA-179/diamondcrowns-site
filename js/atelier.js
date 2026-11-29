@@ -46,6 +46,10 @@ function link() {
   return location.origin + location.pathname + '?' + q.toString() + '#atelier';
 }
 
+export function getDesign() {
+  return { cfg: { ...cfg }, light, count, summary: summary(), link: link() };
+}
+
 function summary() {
   const accent = cfg.accent === 'clear' ? 'clear crystal' : STONES[cfg.accent].label.toLowerCase();
   let s =
@@ -153,8 +157,7 @@ export function startAtelier({ reduce, goTo }) {
   fromQuery();
 
   stage = createStage(host, { interactive: true, swing: 0.45, light, reduce, margin: 1.08 });
-  stage.setTheme(document.documentElement.dataset.theme !== 'light');
-  document.addEventListener('dc:theme', (e) => stage.setTheme(e.detail.dark));
+  stage.setTheme(true); // the vault is always dark
 
   buildPanel($('#atelierGroups'));
   paintPanel(form);

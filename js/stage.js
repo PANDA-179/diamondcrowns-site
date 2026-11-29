@@ -9,10 +9,10 @@ import { buildCrown, METALS } from './crown.js';
 export const LIGHTS = {
   atelier: {
     label: 'Atelier',
-    note: 'Soft north light, the way the label photographs.',
-    base: [0.06, 0.012, 0.02],
+    note: 'Soft north light on imperial purple, the way the house photographs.',
+    base: [0.03, 0.015, 0.04],
     exposure: 1.0,
-    velvet: { deep: [0.16, 0.012, 0.03], sheen: [0.32, 0.05, 0.08] },
+    velvet: { deep: [0.07, 0.02, 0.1], sheen: [0.26, 0.1, 0.34] },
     panels: [
       [-40, 38, 3.2, 2.4, 9, [1, 0.97, 0.93]],
       [55, 20, 1.6, 3.6, 4, [0.95, 0.97, 1]],
@@ -27,10 +27,10 @@ export const LIGHTS = {
   },
   ballroom: {
     label: 'Ballroom',
-    note: 'Chandeliers overhead, warm and close. Every stone throws a spark.',
+    note: 'Chandeliers over crimson, warm and close. Every stone throws a spark.',
     base: [0.05, 0.02, 0.012],
     exposure: 1.3,
-    velvet: { deep: [0.2, 0.035, 0.03], sheen: [0.7, 0.3, 0.12] },
+    velvet: { deep: [0.17, 0.01, 0.025], sheen: [0.55, 0.08, 0.1] },
     panels: [
       [0, 75, 8, 8, 0.6, [1, 0.75, 0.45]],
       [-30, 30, 2.4, 1.6, 4, [1, 0.82, 0.6]],
@@ -46,10 +46,10 @@ export const LIGHTS = {
   },
   garden: {
     label: 'Garden',
-    note: 'Open sky and a high sun. Clear stones read cool and white.',
+    note: 'Open sky on lapis blue. Clear stones read cool and white.',
     base: [0.05, 0.06, 0.07],
     exposure: 0.85,
-    velvet: { deep: [0.16, 0.05, 0.06], sheen: [0.6, 0.35, 0.36] },
+    velvet: { deep: [0.02, 0.04, 0.14], sheen: [0.16, 0.26, 0.6] },
     panels: [
       [0, 70, 22, 22, 0.7, [0.72, 0.84, 1]],
       [-35, 55, 2, 2, 20, [1, 0.97, 0.9]],
@@ -65,7 +65,7 @@ export const LIGHTS = {
     note: 'A table of candles. Low, gold, and close to the face.',
     base: [0.006, 0.003, 0.002],
     exposure: 1.3,
-    velvet: { deep: [0.13, 0.015, 0.02], sheen: [0.5, 0.16, 0.08] },
+    velvet: { deep: [0.1, 0.01, 0.05], sheen: [0.42, 0.1, 0.18] },
     panels: [
       ...Array.from({ length: 16 }, (_, i) => [i * 23 - 175, 4 + (i % 4) * 7, 0.26, 0.6, 22, [1, 0.62, 0.28]]),
       [-30, 25, 5, 4, 1.2, [1, 0.55, 0.25]],
@@ -117,7 +117,6 @@ const velvetFrag = /* glsl */ `
 `;
 
 const deg = Math.PI / 180;
-const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
 
 export function createStage(host, opts = {}) {
   const o = {
@@ -135,7 +134,7 @@ export function createStage(host, opts = {}) {
   host.appendChild(canvas);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTouch() ? 1.5 : 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -209,7 +208,7 @@ export function createStage(host, opts = {}) {
   const size = new THREE.Vector2(1, 1);
   const composer = new THREE.EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
   composer.addPass(new THREE.RenderPass(scene, camera));
-  const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), 0.22, 0.2, 3.2);
+  const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), 0.12, 0.2, 3.2);
   if (o.bloom) composer.addPass(bloom);
   composer.addPass(new THREE.OutputPass());
 
@@ -536,7 +535,7 @@ export function createStage(host, opts = {}) {
     }
     yaw = prev.yaw;
     pitch = prev.pitch;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTouch() ? 1.5 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     size.set(0, 0);
     resize();
     return url;
