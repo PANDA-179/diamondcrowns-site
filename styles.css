@@ -66,6 +66,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* hidden always wins over a component's display (a grid placeholder once stayed over the camera) */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
 body {
   margin: 0;
@@ -504,12 +506,15 @@ input[type='range']::-moz-range-thumb { width: 14px; height: 14px; transform: ro
 .mirror__empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; color: var(--v-muted); font-variant-caps: all-small-caps; letter-spacing: 0.2em; font-size: 16px; pointer-events: none; }
 .mirror__empty-crown { width: 120px; height: 80px; color: rgba(200, 204, 210, 0.45); }
 .mirror__glass::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(125deg, rgba(255, 255, 255, 0.1), transparent 30%, transparent 70%, rgba(255, 255, 255, 0.04)); }
-.vivat { position: absolute; left: 0; right: 0; bottom: 7%; display: grid; justify-items: center; gap: 2px; padding: 0 8%; text-align: center; pointer-events: none; }
-.vivat__line { font-family: var(--display); font-size: clamp(20px, 2.2vw, 30px); letter-spacing: 0.14em; color: #f4f7ff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85); opacity: 0; transform: translateY(8px); animation: vivat 1.2s var(--ease) forwards; }
-.vivat__line--echo { font-size: clamp(14px, 1.4vw, 18px); color: rgba(244, 247, 255, 0.55); }
+/* the court answers under the glass, never over the face */
+.crowning__frame { display: grid; justify-items: center; gap: clamp(20px, 2.6vw, 30px); min-width: 0; }
+.vivat { display: grid; justify-items: center; gap: 2px; padding: 0 4%; text-align: center; pointer-events: none; }
+.mirror__glass.is-on + .vivat { min-height: 92px; }
+.vivat__line { font-family: var(--display); font-size: clamp(20px, 2.2vw, 30px); letter-spacing: 0.14em; color: var(--purple-ink); opacity: 0; transform: translateY(8px); animation: vivat 1.2s var(--ease) forwards; }
+.vivat__line--echo { font-size: clamp(14px, 1.4vw, 18px); color: var(--ink-2); }
 .vivat__line--echo:nth-child(2) { animation-delay: 0.9s; }
-.vivat__line--echo:nth-child(3) { animation-delay: 1.7s; color: rgba(244, 247, 255, 0.32); }
-@keyframes vivat { to { opacity: 1; transform: none; } }
+.vivat__line--echo:nth-child(3) { animation-delay: 1.7s; color: var(--ink-2); --fade: 0.6; }
+@keyframes vivat { to { opacity: var(--fade, 1); transform: none; } }
 
 .crowning__controls { display: grid; gap: 18px; align-content: start; }
 .mirror__privacy { display: flex; align-items: center; gap: 10px; font-size: 16px; font-style: italic; color: var(--ink-2); }
