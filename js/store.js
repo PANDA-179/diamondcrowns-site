@@ -11,8 +11,8 @@ export const PIECES = {
       ['Setting', 'Gold tone']
     ],
     images: [
-      { src: 'vow-1.jpg', alt: 'A crystal tiara, necklace and earrings set out on a black tray against red velvet' },
-      { src: 'vow-2.jpg', alt: 'The Vow tiara close up, scalloped arches of crystal above a black display head' }
+      { src: 'assets/img/vow-1.jpg', alt: 'A crystal tiara, necklace and earrings set out on a black tray against red velvet' },
+      { src: 'assets/img/vow-2.jpg', alt: 'The Vow tiara close up, scalloped arches of crystal above a black display head' }
     ]
   },
   emerald: {
@@ -27,9 +27,9 @@ export const PIECES = {
       ['Setting', 'Gold tone']
     ],
     images: [
-      { src: 'emerald-1.jpg', alt: 'An emerald and crystal necklace with matching earrings on a black display' },
-      { src: 'emerald-2.jpg', alt: 'Close view of the emerald necklace, green stones hanging between clear crystal flowers' },
-      { src: 'emerald-3.jpg', alt: 'The emerald necklace from above, with one earring beside it' }
+      { src: 'assets/img/emerald-1.jpg', alt: 'An emerald and crystal necklace with matching earrings on a black display' },
+      { src: 'assets/img/emerald-2.jpg', alt: 'Close view of the emerald necklace, green stones hanging between clear crystal flowers' },
+      { src: 'assets/img/emerald-3.jpg', alt: 'The emerald necklace from above, with one earring beside it' }
     ]
   },
   celeste: {
@@ -44,8 +44,8 @@ export const PIECES = {
       ['Setting', 'Gold tone']
     ],
     images: [
-      { src: 'celeste-1.jpg', alt: 'A gold tone starburst crown resting on red velvet' },
-      { src: 'celeste-2.jpg', alt: 'The starburst crown inside its black presentation box' }
+      { src: 'assets/img/celeste-1.jpg', alt: 'A gold tone starburst crown resting on red velvet' },
+      { src: 'assets/img/celeste-2.jpg', alt: 'The starburst crown inside its black presentation box' }
     ]
   },
   line: {
@@ -60,9 +60,9 @@ export const PIECES = {
       ['Setting', 'Gold tone']
     ],
     images: [
-      { src: 'line-2.jpg', alt: 'A crystal necklace, earrings, ring and bracelet laid out in a black display box' },
-      { src: 'line-1.jpg', alt: 'The crystal necklace on a black display head' },
-      { src: 'line-3.jpg', alt: 'The crystal necklace with one earring beside it on a black tray' }
+      { src: 'assets/img/line-2.jpg', alt: 'A crystal necklace, earrings, ring and bracelet laid out in a black display box' },
+      { src: 'assets/img/line-1.jpg', alt: 'The crystal necklace on a black display head' },
+      { src: 'assets/img/line-3.jpg', alt: 'The crystal necklace with one earring beside it on a black tray' }
     ]
   },
   sovereign: {
@@ -77,7 +77,7 @@ export const PIECES = {
       ['Setting', 'Gold tone']
     ],
     images: [
-      { src: 'sovereign-1.jpg', alt: 'A pavé crystal dome crown above a necklace and earrings on red velvet' }
+      { src: 'assets/img/sovereign-1.jpg', alt: 'A pavé crystal dome crown above a necklace and earrings on red velvet' }
     ]
   }
 };
@@ -141,7 +141,7 @@ export const tray = {
   }
 };
 
-export function buildMessage({ name, piece, date, time, note } = {}) {
+export function buildMessage({ name, piece, date, time, note, design } = {}) {
   const chosen = ids.map((id) => PIECES[id]);
   if (piece && PIECES[piece] && !chosen.some((p) => p.id === piece)) {
     chosen.push(PIECES[piece]);
@@ -152,8 +152,14 @@ export function buildMessage({ name, piece, date, time, note } = {}) {
   if (chosen.length) {
     lines.push(chosen.length > 1 ? 'I would like to see these pieces:' : 'I would like to see this piece:');
     chosen.forEach((p) => lines.push('- ' + p.name + ', ' + p.kind.toLowerCase()));
-  } else {
+  } else if (!design) {
     lines.push('I would like to see the collection.');
+  }
+  if (design) {
+    lines.push(chosen.length ? '' : 'I composed a crown in the atelier:');
+    if (chosen.length) lines.push('I also composed a crown in the atelier:');
+    lines.push(design.summary);
+    if (design.link) lines.push(design.link);
   }
   if (date) {
     const when = formatDate(date);
@@ -176,3 +182,36 @@ function formatDate(value) {
   if (isNaN(d.getTime())) return '';
   return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 }
+
+// The crown composed in the atelier, kept so the fitting form can mention it.
+const DKEY = 'dc-design';
+let design = null;
+try {
+  const raw = sessionStorage.getItem(DKEY);
+  if (raw) {
+    const d = JSON.parse(raw);
+    if (d && typeof d.summary === 'string' && d.summary.length < 400) design = { summary: d.summary, link: typeof d.link === 'string' ? d.link : '' };
+  }
+} catch (err) {
+  design = null;
+}
+const dListeners = new Set();
+export const savedDesign = {
+  get() {
+    return design;
+  },
+  set(d) {
+    design = d;
+    try {
+      if (d) sessionStorage.setItem(DKEY, JSON.stringify(d));
+      else sessionStorage.removeItem(DKEY);
+    } catch (err) {
+      /* fine for this visit */
+    }
+    dListeners.forEach((fn) => fn(design));
+  },
+  subscribe(fn) {
+    dListeners.add(fn);
+    return () => dListeners.delete(fn);
+  }
+};

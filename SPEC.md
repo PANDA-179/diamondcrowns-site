@@ -1,51 +1,48 @@
 # Spec
 
-## Goal
+## Feeling
 
-A single-page concept storefront for the bridal jewellery label diamondcrowns, built to show the brand at its best on a phone and on a desktop. It is a portfolio piece, not a shop.
+The visitor should feel as if they are standing in the label's fitting room at night: velvet, a single warm light and stones that answer when you move. The signature moment is the atelier: compose a crown and watch every stone catch the light as it rebuilds. The mirror then puts that crown on your own photo.
 
-## Constraints
+## Thread
 
-- Static files only. No build step, no CDN, no third-party requests at runtime.
-- Photography at source resolution (738px wide), cropped free of the Instagram interface, never upscaled.
-- No invented commerce: no prices, no stock claims, no reviews, no checkout. The only call to action is a message the visitor sends themselves.
-- Keep out of search results while it is a concept (`robots.txt`).
+One crown travels the page. It opens the hero, becomes yours in the atelier, sits on your head in the mirror and arrives in the fitting message as a summary and a link.
 
-## Structure
+## Sections and layout families
 
-| File | Role |
+| Section | Layout |
 | --- | --- |
-| `index.html` | Page structure and copy |
-| `styles.css` | Design tokens, two themes, layout, motion |
-| `app.js` | Theme, nav, reveals, tray, dialogs, fitting form |
-| `store.js` | Piece data and message builder |
-| `scene.js` | Procedural crown in WebGL |
-| `three.module.js` | Three.js r161 (vendored) |
+| Hero | Full-bleed live 3D, headline bottom-left (bottom on phones) |
+| Collection | Numbered list beside a sticky arched photograph; cards on phones |
+| Interlude | One centred quote |
+| Atelier | Sticky stage beside a scrolling panel of choices |
+| Mirror | Copy beside an arched mirror |
+| In detail | Photo mosaic with three numbered notes |
+| Fitting | Sticky heading beside the form card |
 
-## Sections
+## System
 
-1. **Hero**: the claim, the crown in WebGL, two calls to action.
-2. **The crown**: the crown assembles as you scroll: band, arches, peaks, drops, light. Sticky stage, four steps of copy.
-3. **The collection**: five pieces: one feature, one split, three bento tiles. Each opens a dialog with its photographs and specifications.
-4. **Detail**: a close study of facets and setting.
-5. **Atelier**: how a piece is put together, with the photographs that show it.
-6. **Fitting**: a form that composes a message for Instagram. Validated in the browser, copied to the clipboard, never sent.
+- **Palette.** Oxblood velvet, champagne gold (the one accent) and ivory. The light theme is an ivory salon with deeper gold ink.
+- **Type.** Bodoni Moda for display, Inter for text.
+- **Shape.**
+  - Pills for buttons and chips.
+  - Arches for photographs and the mirror.
+  - 24px cards, 12px inputs.
+- **3D.**
+  - Stones are procedural brilliant cuts (round, pear, marquise, oval). They use one instanced shader that refracts a studio of emissive panels.
+  - Four light presets. Each panel stays at intensity 25 or below so bloom keeps detail.
+  - The hero frames the crown off centre with a view offset, so text and crown never share space.
 
-## The tray
+## Honesty
 
-Pieces can be added to a tray (a shortlist). The tray is stored in `localStorage`, shows a count in the header, and feeds the fitting message so a visitor can ask about several pieces at once.
+- No prices, reviews, ratings or stock counts.
+- No payment fields and no account.
+- The engraving and the composed crown are design studies; the footer and the atelier note say the label confirms everything at the fitting.
 
-## Motion
+## Acceptance
 
-Reveals are IntersectionObserver driven. The crown is drawn only while its section is on screen, and the renderer is paused when the tab is hidden. `prefers-reduced-motion` turns off the assembly animation, the ticker and the reveals; the crown is drawn in its finished state.
-
-## Accessibility
-
-- Landmarks, skip link, focus-visible outlines.
-- Dialogs are native `<dialog>` elements: Escape closes them, focus is trapped while open.
-- Form fields have labels and inline error text tied by `aria-describedby`; errors are announced.
-- Contrast checked against both themes.
-
-## Browser support
-
-Current Chrome, Safari, Firefox and Edge. WebGL is required for the crown; without it the page falls back to a still frame of the same section with the copy intact.
+- No console errors.
+- Works at 1440 x 900 and 390 x 844, in both themes and with reduced motion.
+- Every flow works end to end: collection, dialogs, tray, atelier, share link, render, mirror and the fitting message with the design.
+- HTML typed into a field shows as text.
+- No em dashes, no emoji, no stock photos.

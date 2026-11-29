@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diamond Crowns | Crystal crowns and parures</title>
-<meta name="description" content="Crystal crowns, tiaras and bridal parures. Photographed on velvet, set in gold tone.">
+<title>Diamond Crowns | Crystal crowns, tiaras and parures</title>
+<meta name="description" content="Crystal crowns, tiaras and bridal parures. See the collection, compose your own crown in a live 3D atelier, and try it on before the fitting.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a0407">
-<meta property="og:title" content="Diamond Crowns | Crystal crowns and parures">
-<meta property="og:description" content="Crystal crowns, tiaras and bridal parures.">
-<meta property="og:image" content="vow-2.jpg">
+<meta name="theme-color" content="#0b0406">
+<meta property="og:title" content="Diamond Crowns | Wear the light">
+<meta property="og:description" content="Crystal crowns, tiaras and bridal parures. Compose your own in the live atelier.">
+<meta property="og:image" content="assets/img/vow-2.jpg">
 <meta property="og:type" content="website">
-<link rel="preload" href="bodoni-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="vow-2.jpg" as="image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0407'/%3E%3Cpath d='M16 6l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L7 13l6-1z' fill='%23d6b483'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="preload" href="assets/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three.js">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0406'/%3E%3Cpath d='M6 22l2-11 5 6 3-9 3 9 5-6 2 11z' fill='none' stroke='%23e6c48a' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=9">
 <script>
   try {
     var saved = localStorage.getItem('dc-theme');
     if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
     else if (window.matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light';
   } catch (e) {}
+  document.documentElement.classList.add('js');
 </script>
 </head>
 <body>
@@ -29,17 +30,19 @@
 
 <header class="nav" id="nav">
   <a class="nav__mark" href="#top" aria-label="Diamond Crowns, back to top">
+    <svg class="nav__glyph" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M3 20l2.2-13 5.6 6.4L16 3l5.2 10.4L26.8 7 29 20z"/><path d="M3 22.5h26"/></svg>
     <span class="nav__name">Diamond Crowns</span>
   </a>
   <nav class="nav__links" aria-label="Sections">
     <a href="#collection">Collection</a>
-    <a href="#top">The crown</a>
     <a href="#atelier">Atelier</a>
+    <a href="#mirror">Mirror</a>
     <a href="#fitting">Fitting</a>
   </nav>
   <div class="nav__tools">
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light theme" aria-pressed="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4.2"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4.2"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
     </button>
     <button class="tray-btn" id="trayBtn" type="button" aria-haspopup="dialog">
       <span class="tray-btn__label">Tray</span>
@@ -50,236 +53,182 @@
 
 <main id="main">
 
-  <section class="cinema" id="top">
-    <div class="cinema__pin">
-      <div class="cinema__stage" data-view="hanging" role="img" aria-label="Several crystal crowns hanging in darkness, one of them descending"></div>
-      <div class="cinema__copy">
-        <p class="eyebrow">Crystal crowns and parures</p>
-        <h1 class="hero__title">
-          <span class="line"><span>Wear</span></span>
-          <span class="line"><span>the light.</span></span>
-        </h1>
-        <p class="hero__sub">Crowns, tiaras and full parures for the bride who was born to shine.</p>
-        <div class="hero__actions">
-          <a class="btn btn--solid" href="#collection">See the collection</a>
-          <a class="btn btn--ghost" href="#fitting">Book a fitting</a>
-        </div>
-        <ul class="hero__meta">
-          <li>Crowns</li>
-          <li>Tiaras</li>
-          <li>Parures</li>
-        </ul>
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero__stage" id="heroStage" aria-hidden="true"></div>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__copy">
+      <p class="eyebrow">Crystal crowns, tiaras and parures</p>
+      <h1 class="hero__title" id="heroTitle"><span class="hero__line">Wear</span> <span class="hero__line"><em>the light.</em></span></h1>
+      <p class="hero__sub">Crowns, tiaras and full parures for the bride who was born to shine. Choose one from the collection, or compose your own, stone by stone.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="#atelier">Compose your crown</a>
+        <a class="btn btn--line" href="#collection">See the collection</a>
       </div>
-      <figure class="cinema__reveal">
-        <img src="vow-2.jpg" width="738" height="824" alt="The Vow tiara, scalloped arches of crystal above a black display head" decoding="async">
-        <figcaption>
-          <span class="cinema__num">01</span>
-          <span class="cinema__name">Vow</span>
-          <span class="cinema__kind">Swag tiara parure</span>
-        </figcaption>
-        <button class="btn btn--solid" type="button" data-open-piece="vow">See the piece</button>
-      </figure>
-      <p class="cinema__cue" aria-hidden="true"><span></span>Scroll</p>
     </div>
+    <p class="hero__caption" aria-hidden="true"><span class="hero__dot"></span><span id="heroCaption">Rendered live. Move to turn the light.</span></p>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      <span>Crowns</span><span aria-hidden="true">&#183;</span><span>Tiaras</span><span aria-hidden="true">&#183;</span><span>Parures</span><span aria-hidden="true">&#183;</span><span>Bridal sets</span><span aria-hidden="true">&#183;</span><span>Crystal</span><span aria-hidden="true">&#183;</span><span>Gold tone</span><span aria-hidden="true">&#183;</span>
-      <span>Crowns</span><span aria-hidden="true">&#183;</span><span>Tiaras</span><span aria-hidden="true">&#183;</span><span>Parures</span><span aria-hidden="true">&#183;</span><span>Bridal sets</span><span aria-hidden="true">&#183;</span><span>Crystal</span><span aria-hidden="true">&#183;</span><span>Gold tone</span><span aria-hidden="true">&#183;</span>
-    </div>
-  </div>
-
-  <section class="collection" id="collection">
-    <header class="section-head">
+  <section class="vitrine" id="collection" aria-labelledby="collectionTitle">
+    <header class="sec-head">
       <p class="eyebrow">The collection</p>
-      <h2 class="h2">Five pieces, one line of light.</h2>
-      <p class="lede">Crystal, gold tone, and the same curve carried from crown to earring.</p>
+      <h2 class="h2" id="collectionTitle">Five pieces, one line of light.</h2>
+      <p class="lede">Crystal and gold tone, photographed on velvet in one light. The same curve carries from crown to earring.</p>
     </header>
-
-    <article class="plate" data-piece="vow">
-      <div class="plate__margin">
-        <span class="plate__num">01</span>
-        <p class="plate__kind">Swag tiara parure</p>
-      </div>
-      <figure class="plate__media">
-        <img src="vow-1.jpg" width="738" height="824" alt="A crystal tiara, necklace and earrings set out on a black tray against red velvet" loading="lazy" decoding="async">
-        <figcaption>On the tray it is delivered in</figcaption>
+    <div class="vitrine__body">
+      <ol class="vitrine__list" id="vitrineList">
+        <li class="vit" data-piece="vow">
+          <img class="vit__thumb" src="assets/img/vow-2.jpg" alt="The Vow tiara close up, scalloped arches of crystal" width="738" height="982" loading="lazy">
+          <button class="vit__btn" type="button" data-open="vow"><span class="vit__no">01</span><span class="vit__name">Vow</span><span class="vit__kind">Swag tiara parure</span></button>
+        </li>
+        <li class="vit" data-piece="emerald">
+          <img class="vit__thumb" src="assets/img/emerald-1.jpg" alt="An emerald and crystal necklace with matching earrings" width="738" height="973" loading="lazy">
+          <button class="vit__btn" type="button" data-open="emerald"><span class="vit__no">02</span><span class="vit__name">Emerald Court</span><span class="vit__kind">Emerald parure</span></button>
+        </li>
+        <li class="vit" data-piece="celeste">
+          <img class="vit__thumb" src="assets/img/celeste-1.jpg" alt="A gold tone starburst crown resting on red velvet" width="738" height="985" loading="lazy">
+          <button class="vit__btn" type="button" data-open="celeste"><span class="vit__no">03</span><span class="vit__name">Celeste</span><span class="vit__kind">Starburst crown</span></button>
+        </li>
+        <li class="vit" data-piece="line">
+          <img class="vit__thumb" src="assets/img/line-2.jpg" alt="A crystal necklace, earrings, ring and bracelet in a black display box" width="738" height="984" loading="lazy">
+          <button class="vit__btn" type="button" data-open="line"><span class="vit__no">04</span><span class="vit__name">Line</span><span class="vit__kind">Crystal line parure</span></button>
+        </li>
+        <li class="vit" data-piece="sovereign">
+          <img class="vit__thumb" src="assets/img/sovereign-1.jpg" alt="A pave crystal dome crown above a necklace and earrings on red velvet" width="738" height="974" loading="lazy">
+          <button class="vit__btn" type="button" data-open="sovereign"><span class="vit__no">05</span><span class="vit__name">Sovereign</span><span class="vit__kind">Dome crown parure</span></button>
+        </li>
+      </ol>
+      <figure class="vitrine__frame" id="vitrineFrame" aria-live="polite">
+        <div class="vitrine__photos" id="vitrinePhotos"></div>
+        <figcaption class="vitrine__cap">
+          <p class="vitrine__line" id="vitrineLine"></p>
+          <div class="vitrine__actions">
+            <button class="btn btn--gold btn--sm" type="button" id="vitrineOpen">View the piece</button>
+            <button class="btn btn--line btn--sm" type="button" id="vitrineAdd">Add to tray</button>
+          </div>
+        </figcaption>
       </figure>
-      <div class="plate__body">
-        <h3 class="plate__name">Vow</h3>
-        <p class="plate__line">Scalloped arches over a necklace that follows the same line.</p>
-        <p class="body-copy">A tiara with seven scalloped arches, a necklace with marquise drops, and matching earrings. The set a bride is crowned in.</p>
-        <dl class="specs">
-          <div><dt>Set</dt><dd>Tiara, necklace, earrings</dd></div>
-          <div><dt>Stone</dt><dd>Clear crystal</dd></div>
-          <div><dt>Setting</dt><dd>Gold tone</dd></div>
-        </dl>
-        <div class="piece__actions">
-          <button class="btn btn--solid" type="button" data-open-piece="vow">View the piece</button>
-          <button class="link-btn" type="button" data-add="vow">Add to tray</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="plate plate--flip" data-piece="emerald">
-      <div class="plate__margin">
-        <span class="plate__num">02</span>
-        <p class="plate__kind">Emerald parure</p>
-      </div>
-      <figure class="plate__media">
-        <img src="emerald-1.jpg" width="738" height="815" alt="An emerald and crystal necklace with matching earrings on a black display" loading="lazy" decoding="async">
-        <figcaption>Green between clear crystal</figcaption>
-      </figure>
-      <div class="plate__body">
-        <h3 class="plate__name">Emerald Court</h3>
-        <p class="plate__line">A touch of emerald. A statement of elegance.</p>
-        <p class="body-copy">Green stones set between clear crystal flowers, dropped low over the collarbone and repeated in the earrings. The green reads darker in the evening light.</p>
-        <dl class="specs">
-          <div><dt>Set</dt><dd>Necklace, earrings</dd></div>
-          <div><dt>Stone</dt><dd>Emerald, clear crystal</dd></div>
-          <div><dt>Setting</dt><dd>Gold tone</dd></div>
-        </dl>
-        <div class="piece__actions">
-          <button class="btn btn--solid" type="button" data-open-piece="emerald">View the piece</button>
-          <button class="link-btn" type="button" data-add="emerald">Add to tray</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="plate" data-piece="celeste">
-      <div class="plate__margin">
-        <span class="plate__num">03</span>
-        <p class="plate__kind">Starburst crown</p>
-      </div>
-      <figure class="plate__media">
-        <img src="celeste-1.jpg" width="738" height="827" alt="A gold tone starburst crown resting on red velvet" loading="lazy" decoding="async">
-        <figcaption>Stars standing on fine rays</figcaption>
-      </figure>
-      <div class="plate__body">
-        <h3 class="plate__name">Celeste</h3>
-        <p class="plate__line">A celestial statement, crafted for the bride who was born to shine.</p>
-        <p class="body-copy">A gold tone band with starbursts and marquise stones standing on fine rays. It sits low on the head, so the stars read from the front of the room.</p>
-        <dl class="specs">
-          <div><dt>Set</dt><dd>Crown</dd></div>
-          <div><dt>Stone</dt><dd>Clear crystal</dd></div>
-          <div><dt>Setting</dt><dd>Gold tone</dd></div>
-        </dl>
-        <div class="piece__actions">
-          <button class="btn btn--solid" type="button" data-open-piece="celeste">View the piece</button>
-          <button class="link-btn" type="button" data-add="celeste">Add to tray</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="plate plate--flip" data-piece="line">
-      <div class="plate__margin">
-        <span class="plate__num">04</span>
-        <p class="plate__kind">Crystal line parure</p>
-      </div>
-      <figure class="plate__media">
-        <img src="line-2.jpg" width="738" height="826" alt="A crystal necklace, earrings, ring and bracelet laid out in a black display box" loading="lazy" decoding="async">
-        <figcaption>Necklace, earrings, ring, bracelet</figcaption>
-      </figure>
-      <div class="plate__body">
-        <h3 class="plate__name">Line</h3>
-        <p class="plate__line">Made to be noticed, never to be overlooked.</p>
-        <p class="body-copy">One clean line of crystal around the neck, repeated in the earrings, ring and bracelet. The set for a bride who wants the dress to do the talking.</p>
-        <dl class="specs">
-          <div><dt>Set</dt><dd>Necklace, earrings, ring, bracelet</dd></div>
-          <div><dt>Stone</dt><dd>Clear crystal</dd></div>
-          <div><dt>Setting</dt><dd>Gold tone</dd></div>
-        </dl>
-        <div class="piece__actions">
-          <button class="btn btn--solid" type="button" data-open-piece="line">View the piece</button>
-          <button class="link-btn" type="button" data-add="line">Add to tray</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="plate" data-piece="sovereign">
-      <div class="plate__margin">
-        <span class="plate__num">05</span>
-        <p class="plate__kind">Dome crown parure</p>
-      </div>
-      <figure class="plate__media">
-        <img src="sovereign-1.jpg" width="738" height="816" alt="A pave crystal dome crown above a necklace and earrings on red velvet" loading="lazy" decoding="async">
-        <figcaption>The dome, above its necklace</figcaption>
-      </figure>
-      <div class="plate__body">
-        <h3 class="plate__name">Sovereign</h3>
-        <p class="plate__line">Some pieces don't need to compete for attention. They simply own it.</p>
-        <p class="body-copy">A dome of pavé crystal over a band, with a necklace and earrings that repeat the curve. The heaviest piece in the collection, and the quietest.</p>
-        <dl class="specs">
-          <div><dt>Set</dt><dd>Crown, necklace, earrings</dd></div>
-          <div><dt>Stone</dt><dd>Clear crystal</dd></div>
-          <div><dt>Setting</dt><dd>Gold tone</dd></div>
-        </dl>
-        <div class="piece__actions">
-          <button class="btn btn--solid" type="button" data-open-piece="sovereign">View the piece</button>
-          <button class="link-btn" type="button" data-add="sovereign">Add to tray</button>
-        </div>
-      </div>
-    </article>
+    </div>
   </section>
 
   <section class="interlude" aria-label="A line from the label">
-    <p class="interlude__quote">"Some pieces don't need to compete for attention. They simply own it."</p>
+    <p class="interlude__quote">Some pieces don't need to compete for attention. <em>They simply own it.</em></p>
     <p class="interlude__credit">From the label's own caption</p>
   </section>
 
-  <section class="detail" id="detail">
-    <div class="detail__media">
-      <img src="emerald-2.jpg" width="738" height="827" alt="Close view of the emerald necklace, green stones hanging between clear crystal flowers" loading="lazy" decoding="async">
-    </div>
-    <div class="detail__body">
-      <p class="eyebrow">In detail</p>
-      <h2 class="h2">Close enough to count the facets.</h2>
-      <p class="body-copy">Every set is photographed on velvet, in one light, with nothing hidden. What you see is the piece that arrives.</p>
-      <ul class="facts">
-        <li><span>Crystal</span> cut in rounds, pears and marquise</li>
-        <li><span>Gold tone</span> setting, warm against the stone</li>
-        <li><span>Sets</span> crown, necklace, earrings, and where the set calls for it, bracelet and ring</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="atelier" id="atelier">
-    <div class="atelier__body">
-      <p class="eyebrow">Atelier</p>
-      <h2 class="h2">A crown is a small building.</h2>
-      <p class="body-copy">Weight at the base, air at the top. The band holds the head, the arches hold the light, and the drops finish the line.</p>
-      <p class="body-copy">Set a piece on a bride and the proportions do the rest. Nothing needs to shout.</p>
-      <a class="btn btn--ghost" href="#fitting">Book a fitting</a>
-    </div>
-    <figure class="atelier__media">
-      <img src="vow-2.jpg" width="738" height="824" alt="The Vow tiara close up, scalloped arches of crystal above a black display head" loading="lazy" decoding="async">
-    </figure>
-  </section>
-
-  <section class="fitting" id="fitting">
-    <div class="card">
-      <div class="card__head">
-        <p class="eyebrow">Fitting</p>
-        <h2 class="h2">Tell us the piece and the day.</h2>
-        <p class="body-copy">We answer on Instagram with availability, price and the next fitting slot.</p>
+  <section class="atelier" id="atelier" aria-labelledby="atelierTitle">
+    <header class="sec-head sec-head--wide">
+      <p class="eyebrow">The atelier</p>
+      <h2 class="h2" id="atelierTitle">Compose a crown. Watch it catch the light.</h2>
+      <p class="lede">Every stone here is cut, set and lit live, the way it would sit in the room. Change the shape, the metal or the light, and the crown rebuilds around you.</p>
+    </header>
+    <div class="studio">
+      <div class="studio__stage" id="atelierStage" tabindex="0" role="img" aria-label="Your crown in live 3D. Drag, or use the arrow keys, to turn it.">
+        <div class="studio__loading" id="atelierLoading"><span class="spinner" aria-hidden="true"></span>Setting the stones</div>
+        <div class="studio__hud">
+          <p class="studio__count"><span class="studio__num" id="stoneCount">0</span> stones</p>
+          <p class="studio__note" id="lightNote"></p>
+        </div>
+        <div class="studio__views" role="group" aria-label="Turn to a view">
+          <button type="button" data-view="front" aria-pressed="true">Front</button>
+          <button type="button" data-view="profile" aria-pressed="false">Profile</button>
+          <button type="button" data-view="top" aria-pressed="false">Above</button>
+          <button type="button" data-view="inside" aria-pressed="false">Inside</button>
+        </div>
+        <p class="studio__drag" aria-hidden="true">Drag to turn</p>
       </div>
+      <form class="panel" id="atelierForm" aria-label="Compose your crown">
+        <div class="panel__groups" id="atelierGroups"></div>
+        <div class="panel__actions">
+          <button class="btn btn--gold" type="button" id="designToFit">Bring it to the fitting</button>
+          <div class="panel__row">
+            <button class="btn btn--line btn--sm" type="button" id="designSave">Save a render</button>
+            <button class="btn btn--line btn--sm" type="button" id="designLink">Copy link</button>
+            <button class="btn btn--line btn--sm" type="button" id="designMirror">Try it on</button>
+          </div>
+          <p class="panel__status" id="atelierStatus" role="status"></p>
+        </div>
+      </form>
+    </div>
+    <p class="atelier__note">A design study, not a quote. The label confirms stones, sizes and making time with you at the fitting.</p>
+  </section>
+
+  <section class="mirror" id="mirror" aria-labelledby="mirrorTitle">
+    <div class="mirror__copy">
+      <p class="eyebrow">The mirror</p>
+      <h2 class="h2" id="mirrorTitle">See it on you before the fitting.</h2>
+      <p class="body-copy">Add a photo of yourself, or use the camera. The crown you composed sits on top: drag it into place, size it and tilt it, then keep the picture.</p>
+      <p class="mirror__privacy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Your photo stays on this device. Nothing is uploaded.</p>
+      <div class="mirror__start">
+        <label class="btn btn--gold" for="mirrorFile">Add a photo</label>
+        <input class="visually-hidden" id="mirrorFile" type="file" accept="image/*">
+        <button class="btn btn--line" type="button" id="mirrorCam">Use the camera</button>
+      </div>
+      <div class="mirror__tune" id="mirrorTune" hidden>
+        <label class="slider"><span>Size</span><input type="range" id="mirrorSize" min="20" max="160" value="70" step="1"></label>
+        <label class="slider"><span>Tilt</span><input type="range" id="mirrorTilt" min="-30" max="30" value="0" step="1"></label>
+        <div class="panel__row">
+          <button class="btn btn--gold btn--sm" type="button" id="mirrorShot" hidden>Take the photo</button>
+          <button class="btn btn--line btn--sm" type="button" id="mirrorSave">Save the picture</button>
+          <button class="btn btn--line btn--sm" type="button" id="mirrorReset">Start again</button>
+        </div>
+      </div>
+      <p class="panel__status" id="mirrorStatus" role="status"></p>
+    </div>
+    <div class="mirror__glass" id="mirrorGlass">
+      <canvas class="mirror__canvas" id="mirrorCanvas" width="900" height="1200" tabindex="0" aria-label="Your photo with the crown placed on it"></canvas>
+      <video class="mirror__video" id="mirrorVideo" playsinline muted></video>
+      <div class="mirror__empty" id="mirrorEmpty">
+        <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false"><path d="M30 46l5-22 13 13 12-25 12 25 13-13 5 22z"/><ellipse cx="60" cy="88" rx="26" ry="32"/><path d="M18 150c4-22 20-32 42-32s38 10 42 32"/></svg>
+        <p>Your photo goes here</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="craft" id="craft" aria-labelledby="craftTitle">
+    <header class="sec-head">
+      <p class="eyebrow">In detail</p>
+      <h2 class="h2" id="craftTitle">Close enough to count the facets.</h2>
+    </header>
+    <div class="craft__grid">
+      <figure class="craft__big"><img src="assets/img/vow-1.jpg" alt="A crystal tiara, necklace and earrings set out on a black tray against red velvet" width="738" height="982" loading="lazy"></figure>
+      <figure class="craft__a"><img src="assets/img/emerald-2.jpg" alt="Green stones hanging between clear crystal flowers" width="738" height="985" loading="lazy"></figure>
+      <figure class="craft__b"><img src="assets/img/celeste-2.jpg" alt="The starburst crown inside its black presentation box" width="738" height="985" loading="lazy"></figure>
+      <ol class="craft__notes">
+        <li><h3>One light, nothing hidden</h3><p>Every set is photographed on velvet in the same light. What you see is the piece that arrives.</p></li>
+        <li><h3>Crystal on gold tone</h3><p>Clear crystal throughout, with emerald where the design asks for colour.</p></li>
+        <li><h3>Boxed for the day</h3><p>Each piece comes in the black tray or box it was photographed in.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="fitting" id="fitting" aria-labelledby="fittingTitle">
+    <div class="fitting__head">
+      <p class="eyebrow">Fitting</p>
+      <h2 class="h2" id="fittingTitle">Tell us the piece and the day.</h2>
+      <p class="body-copy">The label answers on Instagram with availability, price and the next fitting slot.</p>
+    </div>
+    <div class="card">
       <form class="form" id="fitForm" novalidate>
         <div class="field">
           <label for="fitName">Your name</label>
-          <input id="fitName" name="name" type="text" autocomplete="name" required>
+          <input id="fitName" name="name" type="text" autocomplete="name" maxlength="80" required>
           <p class="field__error" data-error-for="fitName"></p>
         </div>
         <div class="field">
           <label for="fitPiece">Piece</label>
           <select id="fitPiece" name="piece">
+            <option value="open">Not sure yet</option>
             <option value="vow">Vow, swag tiara parure</option>
             <option value="emerald">Emerald Court, emerald parure</option>
             <option value="celeste">Celeste, starburst crown</option>
             <option value="line">Line, crystal line parure</option>
             <option value="sovereign">Sovereign, dome crown parure</option>
-            <option value="open">Not sure yet</option>
           </select>
+        </div>
+        <div class="design-chip field--full" id="designChip" hidden>
+          <svg viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M3 20l2.2-13 5.6 6.4L16 3l5.2 10.4L26.8 7 29 20z"/></svg>
+          <p><span class="design-chip__label">Your composed crown</span><span id="designChipText"></span></p>
+          <button class="link-btn" type="button" id="designChipRemove">Remove</button>
         </div>
         <div class="field field--half">
           <label for="fitDate">Day</label>
@@ -296,10 +245,10 @@
         </div>
         <div class="field field--full">
           <label for="fitNote">Anything else</label>
-          <textarea id="fitNote" name="note" rows="3" placeholder="Wedding date, venue, the set you have in mind."></textarea>
+          <textarea id="fitNote" name="note" rows="3" maxlength="600" placeholder="Wedding date, venue, the set you have in mind."></textarea>
         </div>
         <div class="form__foot field--full">
-          <button class="btn btn--solid" type="submit">Prepare the message</button>
+          <button class="btn btn--gold" type="submit">Prepare the message</button>
           <p class="form__note">This builds a message you can paste into Instagram. Nothing is sent from here.</p>
         </div>
       </form>
@@ -307,8 +256,9 @@
         <p class="result__label">Your message</p>
         <pre class="result__text" id="fitResultText"></pre>
         <div class="result__actions">
-          <button class="btn btn--solid" type="button" id="copyMsg">Copy message</button>
-          <a class="btn btn--ghost" id="igLink" href="https://www.instagram.com/diamondcrowns/" target="_blank" rel="noopener">Open Instagram</a>
+          <button class="btn btn--gold" type="button" id="copyMsg">Copy message</button>
+          <a class="btn btn--line" id="igLink" href="https://www.instagram.com/diamondcrowns/" target="_blank" rel="noopener">Open Instagram</a>
+          <button class="link-btn" type="button" id="editMsg">Edit</button>
         </div>
       </div>
     </div>
@@ -336,7 +286,7 @@
   </div>
   <div class="drawer__body" id="trayBody"></div>
   <div class="drawer__foot">
-    <button class="btn btn--solid" type="button" id="trayToFit">Continue to fitting</button>
+    <button class="btn btn--gold" type="button" id="trayToFit">Continue to fitting</button>
     <button class="link-btn" type="button" id="trayClear">Empty the tray</button>
   </div>
 </dialog>
@@ -358,13 +308,13 @@
       <p class="body-copy" id="pieceCopy"></p>
       <dl class="specs" id="pieceSpecs"></dl>
       <div class="piece__actions">
-        <button class="btn btn--solid" type="button" id="pieceAdd">Add to tray</button>
-        <a class="btn btn--ghost" href="#fitting" id="pieceFit">Book a fitting</a>
+        <button class="btn btn--gold" type="button" id="pieceAdd">Add to tray</button>
+        <a class="btn btn--line" href="#fitting" id="pieceFit">Book a fitting</a>
       </div>
     </div>
   </div>
 </dialog>
 
-<script type="module" src="app.js?v=8"></script>
+<script type="module" src="js/app.js?v=9"></script>
 </body>
 </html>

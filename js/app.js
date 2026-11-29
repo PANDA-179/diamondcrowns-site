@@ -1,7 +1,9 @@
-import { PIECES, tray, buildMessage } from './store.js';
+import { PIECES, tray, buildMessage, savedDesign } from './store.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* theme */
 const root = document.documentElement;
@@ -12,7 +14,7 @@ function paintTheme() {
   themeBtn.setAttribute('aria-pressed', String(!dark));
   themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#0a0407' : '#f6f0e8');
+  if (meta) meta.setAttribute('content', dark ? '#0b0406' : '#f4ede4');
   document.dispatchEvent(new CustomEvent('dc:theme', { detail: { dark } }));
 }
 
@@ -44,7 +46,7 @@ if (hero) {
 }
 
 /* reveal */
-const revealTargets = $$('.section-head, .feature, .split, .tile, .detail__media, .detail__body, .atelier__body, .atelier__media, .card');
+const revealTargets = $$('.sec-head, .vitrine__body, .interlude, .studio, .mirror__copy, .mirror__glass, .craft__grid > *, .fitting__head, .card');
 revealTargets.forEach((el) => el.classList.add('reveal'));
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(
@@ -56,28 +58,11 @@ if ('IntersectionObserver' in window) {
         }
       });
     },
-    { rootMargin: '0px 0px -12% 0px', threshold: 0.08 }
+    { rootMargin: '0px 0px -10% 0px', threshold: 0 }
   );
   revealTargets.forEach((el) => io.observe(el));
 } else {
   revealTargets.forEach((el) => el.classList.add('in'));
-}
-
-/* act steps */
-const steps = $$('.step');
-if (steps.length && 'IntersectionObserver' in window) {
-  const stepIO = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('is-on');
-        else entry.target.classList.remove('is-on');
-      });
-    },
-    { rootMargin: '-35% 0px -35% 0px', threshold: 0 }
-  );
-  steps.forEach((el) => stepIO.observe(el));
-} else {
-  steps.forEach((el) => el.classList.add('is-on'));
 }
 
 /* tray */
@@ -94,7 +79,7 @@ function renderTray() {
   trayCount.classList.add('is-pop');
   window.setTimeout(() => trayCount.classList.remove('is-pop'), 320);
   if (!ids.length) {
-    trayBody.innerHTML = '';
+    trayBody.replaceChildren();
     const p = document.createElement('p');
     p.className = 'tray-empty';
     p.textContent = 'Nothing in the tray yet. Add a piece from the collection and it will wait here.';
@@ -103,7 +88,7 @@ function renderTray() {
     trayClear.hidden = true;
     return;
   }
-  trayBody.innerHTML = '';
+  trayBody.replaceChildren();
   ids.forEach((id) => {
     const piece = PIECES[id];
     if (!piece) return;
@@ -145,28 +130,13 @@ trayBtn.addEventListener('click', () => {
   trayDialog.showModal();
 });
 
-$$('[data-add]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const id = btn.dataset.add;
-    const added = tray.add(id);
-    if (added) {
-      btn.textContent = 'In your tray';
-      window.setTimeout(() => {
-        btn.textContent = 'Add to tray';
-      }, 1800);
-    } else {
-      trayDialog.showModal();
-    }
-  });
-});
-
 trayClear.addEventListener('click', () => tray.clear());
 
 trayToFit.addEventListener('click', () => {
   const first = tray.all()[0];
   if (first && PIECES[first]) $('#fitPiece').value = first;
   trayDialog.close();
-  $('#fitting').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  goTo('#fitting');
 });
 
 /* piece dialog */
@@ -188,7 +158,7 @@ function openPiece(id) {
   pieceTitle.textContent = piece.name;
   pieceLine.textContent = piece.line;
   pieceCopy.textContent = piece.copy;
-  pieceSpecs.innerHTML = '';
+  pieceSpecs.replaceChildren();
   piece.specs.forEach(([term, value]) => {
     const row = document.createElement('div');
     const dt = document.createElement('dt');
@@ -198,7 +168,7 @@ function openPiece(id) {
     row.append(dt, dd);
     pieceSpecs.appendChild(row);
   });
-  pieceGallery.innerHTML = '';
+  pieceGallery.replaceChildren();
   piece.images.forEach((img) => {
     const el = document.createElement('img');
     el.src = img.src;
@@ -210,15 +180,60 @@ function openPiece(id) {
   pieceDialog.showModal();
 }
 
-$$('[data-open-piece]').forEach((btn) => {
-  btn.addEventListener('click', () => openPiece(btn.dataset.openPiece));
-});
-
 pieceAdd.addEventListener('click', () => {
   if (!currentPiece) return;
   tray.add(currentPiece);
   pieceAdd.textContent = 'In your tray';
+  syncVitrine();
 });
+
+$('#pieceFit').addEventListener('click', () => {
+  if (currentPiece) $('#fitPiece').value = currentPiece;
+  pieceDialog.close();
+});
+
+/* collection vitrine: the list on the left lights the photo on the right */
+const vitrineItems = $$('.vit');
+const photos = $('#vitrinePhotos');
+const vitrineLine = $('#vitrineLine');
+const vitrineAdd = $('#vitrineAdd');
+let shown = 'vow';
+Object.values(PIECES).forEach((piece) => {
+  const img = document.createElement('img');
+  img.src = piece.images[0].src;
+  img.alt = piece.images[0].alt;
+  img.width = 738;
+  img.height = 982;
+  img.loading = 'lazy';
+  img.dataset.piece = piece.id;
+  photos.appendChild(img);
+});
+function syncVitrine() {
+  vitrineAdd.textContent = tray.has(shown) ? 'In your tray' : 'Add to tray';
+}
+function showPiece(id) {
+  if (!PIECES[id]) return;
+  shown = id;
+  vitrineItems.forEach((li) => li.classList.toggle('is-on', li.dataset.piece === id));
+  $$('img', photos).forEach((img) => img.classList.toggle('is-on', img.dataset.piece === id));
+  vitrineLine.textContent = PIECES[id].line;
+  syncVitrine();
+}
+vitrineItems.forEach((li) => {
+  const id = li.dataset.piece;
+  li.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse') showPiece(id);
+  });
+  $('button', li).addEventListener('focus', () => showPiece(id));
+  $('button', li).addEventListener('click', () => openPiece(id));
+});
+$('#vitrineOpen').addEventListener('click', () => openPiece(shown));
+vitrineAdd.addEventListener('click', () => {
+  if (!tray.add(shown)) trayDialog.showModal();
+  syncVitrine();
+});
+tray.subscribe(syncVitrine);
+showPiece('vow');
 
 /* dialogs: close + light dismiss */
 $$('dialog').forEach((dialog) => {
@@ -235,10 +250,20 @@ const fitResultText = $('#fitResultText');
 const copyBtn = $('#copyMsg');
 const dateInput = $('#fitDate');
 
-const today = new Date();
-today.setDate(today.getDate() + 1);
-const minDate = today.toISOString().slice(0, 10);
-dateInput.min = minDate;
+// tomorrow in local time (toISOString is UTC and can land a day off)
+const tomorrow = new Date();
+tomorrow.setDate(tomorrow.getDate() + 1);
+const pad = (n) => String(n).padStart(2, '0');
+dateInput.min = tomorrow.getFullYear() + '-' + pad(tomorrow.getMonth() + 1) + '-' + pad(tomorrow.getDate());
+
+const designChip = $('#designChip');
+function paintDesign(d) {
+  designChip.hidden = !d;
+  $('#designChipText').textContent = d ? d.summary : '';
+}
+savedDesign.subscribe(paintDesign);
+paintDesign(savedDesign.get());
+$('#designChipRemove').addEventListener('click', () => savedDesign.set(null));
 
 function setError(input, message) {
   const field = input.closest('.field');
@@ -264,6 +289,9 @@ form.addEventListener('submit', (event) => {
   if (!date.value) {
     setError(date, 'Pick a day, even a rough one.');
     ok = false;
+  } else if (date.value < dateInput.min) {
+    setError(date, 'Pick a day from tomorrow on.');
+    ok = false;
   }
   if (!ok) {
     const firstError = form.querySelector('.is-error input');
@@ -275,11 +303,20 @@ form.addEventListener('submit', (event) => {
     piece: $('#fitPiece').value,
     date: date.value,
     time: $('#fitTime').value,
-    note: $('#fitNote').value.trim()
+    note: $('#fitNote').value.trim(),
+    design: savedDesign.get()
   });
   fitResultText.textContent = message;
   fitResult.hidden = false;
-  fitResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  form.hidden = true;
+  fitResult.scrollIntoView({ behavior: smooth(), block: 'nearest' });
+  copyBtn.focus({ preventScroll: true });
+});
+
+$('#editMsg').addEventListener('click', () => {
+  fitResult.hidden = true;
+  form.hidden = false;
+  $('#fitName').focus();
 });
 
 copyBtn.addEventListener('click', async () => {
@@ -309,13 +346,60 @@ copyBtn.addEventListener('click', async () => {
   }, 2200);
 });
 
-/* 3D */
-const stageEls = $$('[data-view]');
-if (stageEls.length) {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  import('./scene.js?v=8')
-    .then((mod) => mod.start({ views: stageEls, reduce: reduce.matches }))
-    .catch(() => document.body.classList.add('no-3d'));
-} else {
-  document.body.classList.add('no-3d');
+/* helpers */
+function smooth() {
+  return reduceMotion.matches ? 'auto' : 'smooth';
 }
+function goTo(sel) {
+  const el = $(sel);
+  if (el) el.scrollIntoView({ behavior: smooth(), block: 'start' });
+}
+
+/* 3D: the hero crown, the atelier and the mirror load once the page is usable */
+function webgl() {
+  try {
+    const c = document.createElement('canvas');
+    return Boolean(c.getContext('webgl2'));
+  } catch (err) {
+    return false;
+  }
+}
+const has3d = webgl();
+if (!has3d) document.body.classList.add('no-3d');
+
+function whenNear(el, fn, margin = '400px') {
+  if (!el) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        fn();
+      }
+    },
+    { rootMargin: margin }
+  );
+  io.observe(el);
+}
+
+if (has3d) {
+  whenNear(
+    $('#heroStage'),
+    () =>
+      import('./hero.js')
+        .then((m) => m.startHero({ host: $('#heroStage'), caption: $('#heroCaption'), reduce: reduceMotion.matches }))
+        .catch((err) => {
+          console.warn(err);
+          document.body.classList.add('no-3d');
+        }),
+    '0px'
+  );
+  whenNear($('#atelier'), () =>
+    import('./atelier.js')
+      .then((m) => m.startAtelier({ reduce: reduceMotion.matches, goTo }))
+      .catch((err) => {
+        console.warn(err);
+        document.body.classList.add('no-3d');
+      })
+  );
+}
+whenNear($('#mirror'), () => import('./mirror.js').then((m) => m.startMirror({ goTo, has3d })));

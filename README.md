@@ -1,36 +1,40 @@
 # Diamond Crowns
 
-A concept storefront for **diamondcrowns**, a bridal jewellery label that sells crystal crowns, tiaras and parures.
+A concept site for **diamondcrowns**, a bridal label that makes crystal crowns, tiaras and parures.
 
-This is a design concept, not a live shop. Nothing is for sale, no order is taken, and no price is shown. The fitting form composes a message you can paste into Instagram; it does not send anything.
+This is a design concept, not a live shop. Nothing is for sale, no order is taken and no price is shown. The fitting form builds a message you paste into Instagram; it sends nothing. The page is `noindex`.
 
-## What is here
+## What a visitor can do
 
-- `index.html`: one page: hero, the crown assembly, the collection, a detail study, the atelier, the fitting form.
-- `styles.css`: dark velvet theme by default, an ivory "salon" theme via the toggle in the header. Theme choice is remembered.
-- `app.js`: theme toggle, sticky nav, reveal on scroll, the tray (a shortlist of pieces), the piece dialogs, and the fitting form.
-- `store.js`: the five pieces and their copy, plus the message builder.
-- `scene.js`: the crystal crown, drawn in WebGL with Three.js. No model files: the crown is built from geometry at load time.
-- `three.module.js`: Three.js r161, vendored so the page has no third-party requests.
-- `*.jpg`: product photographs, cropped from the label's own Instagram posts at their native width.
-- `*.woff2`: Bodoni Moda and Inter, self-hosted.
+- **Hero.** A swag tiara rendered live on velvet. Every stone is a real brilliant cut, lit by a small photo studio that turns with the cursor.
+- **Collection.** The five pieces as a numbered list that lights the matching photograph. Each opens a detail dialog and can go in the tray.
+- **Atelier.** A tiara or full crown made up of choices: motif (swags, starburst, dome cluster, gothic spires), metal tone, accent stone, accent cut, height, an engraving inside the band and four lights (atelier, ballroom, garden, candlelight). From there the visitor can:
+  - save a 2000 x 1500 render;
+  - copy a link that reopens the same crown;
+  - bring the design into the fitting message.
+- **Mirror.** Add a photo, or use the camera, then drag, size and tilt the composed crown on it and save the picture. Nothing leaves the device.
+- **Fitting.** Name, piece, day, time and a note, plus the composed crown if there is one. The result is a message to copy into Instagram.
 
-## Photography
+## Files
 
-The eleven photographs come from the label's Instagram grid. Each was cropped to remove the app interface (header, carousel counter, caption, footer) and exported at the source width of 738px, so nothing was upscaled. Some of the label's posts are marked by Instagram as AI-generated; the images are used as they were published.
+- `index.html`, `styles.css`: the page. The dark velvet theme is the default; an ivory theme comes from the header toggle and is remembered.
+- `js/app.js`: theme, nav, reveal, collection, tray, dialogs, fitting form. Loads the 3D modules only when they come near the screen.
+- `js/store.js`: the pieces, the tray, the saved design and the message builder.
+- `js/stage.js`: the renderer, the studio lights, the velvet backdrop, the star glints, bloom, orbit and snapshots.
+- `js/crown.js`: builds the crown from the chosen options, with no model files.
+- `js/gems.js`: the cut geometry and the diamond shader (refraction from the studio, Fresnel, fire).
+- `js/hero.js`, `js/atelier.js`, `js/mirror.js`: the three 3D sections.
+- `vendor/three.js`: Three.js 0.187 with the post-processing passes, bundled into one file so the page makes no third-party requests.
+- `assets/img`: photographs from the label's own Instagram posts, cropped at their native 738px width.
+- `assets/fonts`: Bodoni Moda and Inter, self-hosted.
+- `tools/lab.html`: a dev page that shows any crown on its own, for example `tools/lab.html?form=crown&motif=spire&light=candle`.
 
 ## Running it
 
-Open `index.html`, or serve the folder:
+Serve the folder; the modules need http, not `file://`:
 
 ```
-python3 -m http.server 8000
+python -m http.server 8000
 ```
 
-The page is static: no build step, no dependencies to install.
-
-## Notes
-
-- Copy that appears in quotation marks ("it's a statement of elegance", "Made to be noticed, never to be overlooked") is the label's own caption text.
-- Names, descriptions and specifications are written for the concept and are placeholders.
-- `robots.txt` keeps the page out of search results while it is a concept.
+There is no build step and nothing to install. Browsers without WebGL 2 get the photographs and the forms; the 3D sections say what they need.
