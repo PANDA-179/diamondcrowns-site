@@ -467,9 +467,19 @@ input[type='range']::-moz-range-thumb { width: 14px; height: 14px; transform: ro
 .panel__actions .panel__row .btn { flex: 1 1 auto; }
 .vault .panel__status { color: var(--v-muted); overflow-wrap: anywhere; }
 @media (max-width: 960px) {
-  .studio { grid-template-columns: 1fr; }
-  .studio__stage { position: relative; top: 0; height: min(72svh, 600px); min-height: 400px; }
+  /* one column: the crown stays pinned under the bar while the parts scroll up beneath it,
+     so every choice shows on the crown without scrolling back. Flex, not grid: a sticky grid
+     item cannot leave its own row. */
+  .studio { display: flex; flex-direction: column; align-items: stretch; }
+  .studio__stage { position: sticky; top: 64px; z-index: 3; flex: none; height: clamp(230px, 44svh, 460px); min-height: 0; }
   .studio__note, .studio__drag { display: none; }
+}
+@media (max-width: 960px) and (orientation: landscape) and (max-height: 600px) {
+  /* a phone on its side: the crown on the left, the parts on the right, one screen */
+  .studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 46%); }
+  .studio__stage { top: 70px; height: calc(100svh - 82px); }
+  .studio__views { bottom: 12px; }
+  .studio__views button { min-height: 40px; padding: 0 10px; font-size: 14px; letter-spacing: 0.1em; }
 }
 .no-3d .studio__stage { display: grid; place-items: center; }
 .no-3d .studio__stage::after { content: 'The live crown needs a browser with WebGL 2.'; color: var(--v-muted); font-style: italic; padding: 24px; text-align: center; }
@@ -491,7 +501,7 @@ input[type='range']::-moz-range-thumb { width: 14px; height: 14px; transform: ro
 .mirror__glass {
   position: relative;
   justify-self: center;
-  width: min(100%, 460px);
+  width: min(100%, 460px, calc((100svh - 120px) * 0.75));
   aspect-ratio: 3 / 4;
   border-radius: 999px 999px 4px 4px;
   overflow: hidden;
@@ -527,9 +537,26 @@ input[type='range']::-moz-range-thumb { width: 14px; height: 14px; transform: ro
   .crowning { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .crowning__intro { grid-column: 1 / -1; max-width: 40rem; }
 }
-@media (max-width: 760px) {
-  .crowning { grid-template-columns: 1fr; }
-  .mirror__glass { width: min(calc(100% - 30px), 400px); }
+@media (max-width: 760px) and (orientation: portrait), (max-width: 520px) {
+  /* one column: the glass stays pinned under the bar while size, tilt and the shutter
+     scroll up beneath it, so the crown can be set and the photo taken in one view */
+  .crowning { display: flex; flex-direction: column; align-items: stretch; }
+  .crowning__frame { position: sticky; top: 64px; z-index: 3; gap: 12px; padding: 18px 0 12px; background: var(--parch); box-shadow: 0 14px 18px -16px rgba(59, 42, 30, 0.45); }
+  .mirror__glass { width: min(calc(100% - 30px), 400px, calc((100svh - 64px) * 0.52 * 0.75)); }
+  .vivat { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.45em; }
+  .mirror__glass.is-on + .vivat { min-height: 2.2em; }
+  .vivat__line { font-size: clamp(19px, 5.4vw, 24px); }
+  .vivat__line--echo { font-size: clamp(15px, 4.2vw, 18px); }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  /* a phone on its side: glass and controls side by side, the glass pinned, all in one screen */
+  .crowning { align-items: start; }
+  .crowning__frame { position: sticky; top: 72px; gap: 10px; }
+  .mirror__glass { width: min(100%, 460px, calc((100svh - 150px) * 0.75)); }
+  .vivat { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.45em; }
+  .mirror__glass.is-on + .vivat { min-height: 1.6em; }
+  .vivat__line { font-size: 19px; }
+  .vivat__line--echo { font-size: 15px; }
 }
 
 /* VI. letters patent */
