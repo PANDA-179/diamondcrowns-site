@@ -1,0 +1,178 @@
+export const PIECES = {
+  vow: {
+    id: 'vow',
+    name: 'Vow',
+    kind: 'Swag tiara parure',
+    line: 'Scalloped arches over a necklace that follows the same line.',
+    copy: 'The full set: a tiara with seven scalloped arches, a necklace with marquise drops, and matching earrings. Photographed on the black tray it is delivered in.',
+    specs: [
+      ['Set', 'Tiara, necklace, earrings'],
+      ['Stone', 'Clear crystal'],
+      ['Setting', 'Gold tone']
+    ],
+    images: [
+      { src: 'vow-1.jpg', alt: 'A crystal tiara, necklace and earrings set out on a black tray against red velvet' },
+      { src: 'vow-2.jpg', alt: 'The Vow tiara close up, scalloped arches of crystal above a black display head' }
+    ]
+  },
+  emerald: {
+    id: 'emerald',
+    name: 'Emerald Court',
+    kind: 'Emerald parure',
+    line: 'A touch of emerald. A statement of elegance.',
+    copy: 'Green stones set between clear crystal flowers, dropped low over the collarbone and repeated in the earrings. The green reads darker in the evening light.',
+    specs: [
+      ['Set', 'Necklace, earrings'],
+      ['Stone', 'Emerald, clear crystal'],
+      ['Setting', 'Gold tone']
+    ],
+    images: [
+      { src: 'emerald-1.jpg', alt: 'An emerald and crystal necklace with matching earrings on a black display' },
+      { src: 'emerald-2.jpg', alt: 'Close view of the emerald necklace, green stones hanging between clear crystal flowers' },
+      { src: 'emerald-3.jpg', alt: 'The emerald necklace from above, with one earring beside it' }
+    ]
+  },
+  celeste: {
+    id: 'celeste',
+    name: 'Celeste',
+    kind: 'Starburst crown',
+    line: 'A celestial statement, crafted for the bride who was born to shine.',
+    copy: 'A gold tone band with starbursts and marquise stones standing on fine rays. It sits low on the head, so the stars read from the front of the room.',
+    specs: [
+      ['Set', 'Crown'],
+      ['Stone', 'Clear crystal'],
+      ['Setting', 'Gold tone']
+    ],
+    images: [
+      { src: 'celeste-1.jpg', alt: 'A gold tone starburst crown resting on red velvet' },
+      { src: 'celeste-2.jpg', alt: 'The starburst crown inside its black presentation box' }
+    ]
+  },
+  line: {
+    id: 'line',
+    name: 'Line',
+    kind: 'Crystal line parure',
+    line: 'Made to be noticed, never to be overlooked.',
+    copy: 'One clean line of crystal around the neck, repeated in the earrings, ring and bracelet. The set for a bride who wants the dress to do the talking.',
+    specs: [
+      ['Set', 'Necklace, earrings, ring, bracelet'],
+      ['Stone', 'Clear crystal'],
+      ['Setting', 'Gold tone']
+    ],
+    images: [
+      { src: 'line-2.jpg', alt: 'A crystal necklace, earrings, ring and bracelet laid out in a black display box' },
+      { src: 'line-1.jpg', alt: 'The crystal necklace on a black display head' },
+      { src: 'line-3.jpg', alt: 'The crystal necklace with one earring beside it on a black tray' }
+    ]
+  },
+  sovereign: {
+    id: 'sovereign',
+    name: 'Sovereign',
+    kind: 'Dome crown parure',
+    line: "Some pieces don't need to compete for attention. They simply own it.",
+    copy: 'A low dome of pavé crystal over a matching necklace and earrings. Wide enough to hold the veil, quiet enough to wear with anything.',
+    specs: [
+      ['Set', 'Crown, necklace, earrings'],
+      ['Stone', 'Pavé clear crystal'],
+      ['Setting', 'Gold tone']
+    ],
+    images: [
+      { src: 'sovereign-1.jpg', alt: 'A pavé crystal dome crown above a necklace and earrings on red velvet' }
+    ]
+  }
+};
+
+const KEY = 'dc-tray';
+
+function read() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((id) => typeof id === 'string' && PIECES[id]);
+  } catch (err) {
+    return [];
+  }
+}
+
+function write(ids) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(ids));
+  } catch (err) {
+    /* storage full or blocked, the tray still works for this visit */
+  }
+}
+
+let ids = read();
+const listeners = new Set();
+
+function emit() {
+  write(ids);
+  listeners.forEach((fn) => fn(ids.slice()));
+}
+
+export const tray = {
+  all() {
+    return ids.slice();
+  },
+  has(id) {
+    return ids.includes(id);
+  },
+  add(id) {
+    if (!PIECES[id] || ids.includes(id)) return false;
+    ids = ids.concat(id);
+    emit();
+    return true;
+  },
+  remove(id) {
+    if (!ids.includes(id)) return false;
+    ids = ids.filter((x) => x !== id);
+    emit();
+    return true;
+  },
+  clear() {
+    ids = [];
+    emit();
+  },
+  subscribe(fn) {
+    listeners.add(fn);
+    return () => listeners.delete(fn);
+  }
+};
+
+export function buildMessage({ name, piece, date, time, note } = {}) {
+  const chosen = ids.map((id) => PIECES[id]);
+  if (piece && PIECES[piece] && !chosen.some((p) => p.id === piece)) {
+    chosen.push(PIECES[piece]);
+  }
+  const lines = ['Hello Diamond Crowns,'];
+  lines.push('');
+  if (name) lines.push('My name is ' + name + '.');
+  if (chosen.length) {
+    lines.push(chosen.length > 1 ? 'I would like to see these pieces:' : 'I would like to see this piece:');
+    chosen.forEach((p) => lines.push('- ' + p.name + ', ' + p.kind.toLowerCase()));
+  } else {
+    lines.push('I would like to see the collection.');
+  }
+  if (date) {
+    const when = formatDate(date);
+    const slot = time ? ' in the ' + time : '';
+    if (when) lines.push('Could we meet on ' + when + slot + '?');
+  }
+  if (note) {
+    lines.push('');
+    lines.push(note);
+  }
+  lines.push('');
+  lines.push('Thank you.');
+  return lines.join('\n');
+}
+
+function formatDate(value) {
+  const parts = String(value).split('-');
+  if (parts.length !== 3) return '';
+  const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  if (isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+}
