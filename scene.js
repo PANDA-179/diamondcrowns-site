@@ -558,7 +558,7 @@ export function start({ views, reduce }) {
     stage.crown.sparkMat.uniforms.uOpacity.value = stage.sparkBase;
   };
 
-  const dark0 = document.documentElement.dataset.theme !== 'light';
+  const dark0 = true; /* the crown always sits on velvet, in both themes */
   stages.forEach((s) => {
     s.sparkBase = 0.9;
     s.setDark = (dark) => setDark(s, dark);
@@ -583,7 +583,7 @@ export function start({ views, reduce }) {
   stages.forEach((s) => io.observe(s.el));
 
   document.addEventListener('dc:theme', (event) => {
-    const dark = event.detail ? event.detail.dark : true;
+    const dark = true;
     stages.forEach((s) => s.setDark(dark));
   });
 
