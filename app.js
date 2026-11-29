@@ -313,7 +313,7 @@ copyBtn.addEventListener('click', async () => {
 const stageEls = $$('[data-view]');
 if (stageEls.length) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  import('./scene.js')
+  import('./scene.js?v=3')
     .then((mod) => mod.start({ views: stageEls, reduce: reduce.matches }))
     .catch(() => document.body.classList.add('no-3d'));
 } else {
